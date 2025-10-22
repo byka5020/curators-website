@@ -1,0 +1,658 @@
+import { useState, useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { ArrowRight, Users, BookOpen, Handshake, TrendingUp, ExternalLink } from "lucide-react";
+import { SiDiscord, SiFacebook, SiTiktok, SiInstagram } from "react-icons/si";
+
+// Import gallery images
+import starryNight from "@assets/generated_images/Starry_Night_inspired_abstract_18eec712.png";
+import filmEditing from "@assets/generated_images/Film_editing_vintage_graphic_8e7ef15a.png";
+import vintagePortrait from "@assets/generated_images/Vintage_artist_portrait_silhouette_9e3aa8e9.png";
+import editMindTypo from "@assets/generated_images/Edit_mind_typography_art_4a5e169e.png";
+import geometricPattern from "@assets/generated_images/Geometric_abstract_pattern_e205c665.png";
+import creativeTools from "@assets/generated_images/Creative_tools_arrangement_02d49a14.png";
+import motionWave from "@assets/generated_images/Motion_wave_abstract_c9307216.png";
+import minimalistLandscape from "@assets/generated_images/Minimalist_landscape_artwork_46645348.png";
+import playButton from "@assets/generated_images/Play_button_artistic_rendering_2762d065.png";
+
+const galleryImages = [
+  { src: starryNight, alt: "Abstract Starry Night inspired artwork in deep navy and golden yellow" },
+  { src: filmEditing, alt: "Vintage film editing and camera symbols in golden yellow" },
+  { src: vintagePortrait, alt: "Classical portrait silhouette with burgundy accents" },
+  { src: editMindTypo, alt: "Edit mind, not video typography art" },
+  { src: geometricPattern, alt: "Geometric abstract pattern in brand colors" },
+  { src: creativeTools, alt: "Creative editing tools arranged artistically" },
+  { src: motionWave, alt: "Abstract wave motion graphics" },
+  { src: minimalistLandscape, alt: "Minimalist landscape with golden moon" },
+  { src: playButton, alt: "Artistic play button with golden rays" },
+];
+
+export default function Home() {
+  const [championshipOpen, setChampionshipOpen] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const sectionsRef = useRef<(HTMLElement | null)[]>([]);
+
+  // Parallax scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Intersection Observer for section fade-ins
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("section-visible");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    sectionsRef.current.forEach((section) => {
+      if (section) observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      const yOffset = -20;
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background overflow-x-hidden">
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center px-4 py-20">
+        {/* Vignette overlay for depth */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/40 pointer-events-none" />
+        <div 
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none"
+          style={{ transform: `translateY(${scrollY * 0.5}px)` }}
+        />
+        
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8 hero-content">
+          {/* Championship Banner */}
+          <div className="mb-12 hero-badge">
+            <Badge 
+              variant="outline" 
+              className="text-sm md:text-base px-4 md:px-6 py-2 border-primary/30 bg-primary/5 hover-elevate cursor-pointer transition-all duration-300"
+              onClick={() => setChampionshipOpen(true)}
+              data-testid="badge-championship-banner"
+            >
+              <span className="text-primary font-semibold tracking-wide">Coming: Short Editing Championship</span>
+              <ArrowRight className="ml-2 h-4 w-4 text-primary" />
+            </Badge>
+          </div>
+
+          {/* Main Title */}
+          <h1 
+            className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-foreground tracking-tight leading-none hero-title"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="text-hero-title"
+          >
+            CURATORS
+          </h1>
+
+          {/* Slogan */}
+          <p 
+            className="font-serif text-2xl sm:text-3xl md:text-4xl text-foreground/90 font-light italic hero-slogan"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="text-slogan"
+          >
+            Edit mind, not video.
+          </p>
+
+          {/* Van Gogh Quote */}
+          <blockquote className="max-w-3xl mx-auto pt-6 hero-quote">
+            <p 
+              className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-light italic leading-relaxed"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-quote"
+            >
+              "We dream our paint and we paint our dream."
+            </p>
+            <footer className="text-sm md:text-base text-muted-foreground/70 mt-3" data-testid="text-quote-author">
+              — Vincent van Gogh
+            </footer>
+          </blockquote>
+
+          {/* CTA Button */}
+          <div className="pt-8 hero-button">
+            <Button
+              asChild
+              size="lg"
+              className="text-base md:text-lg px-8 md:px-12 py-6 md:py-7 font-bold tracking-wider shadow-xl hover:shadow-2xl transition-all duration-300"
+              style={{ fontFamily: 'Montserrat, sans-serif' }}
+              data-testid="button-join-community"
+            >
+              <a href="https://discord.gg/QxjkvAq8NE" target="_blank" rel="noopener noreferrer">
+                JOIN COMMUNITY
+                <ExternalLink className="ml-2 h-5 w-5" />
+              </a>
+            </Button>
+          </div>
+
+          {/* Subtle scroll indicator */}
+          <div className="pt-16 animate-bounce">
+            <div className="w-6 h-10 border-2 border-primary/30 rounded-full mx-auto flex items-start justify-center p-2">
+              <div className="w-1 h-3 bg-primary rounded-full" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section 
+        id="gallery" 
+        className="py-20 md:py-32 px-4 relative section-fade"
+        ref={(el) => (sectionsRef.current[0] = el)}
+      >
+        <div className="max-w-7xl mx-auto" ref={galleryRef}>
+          <div className="text-center mb-16 md:mb-24">
+            <h2 
+              className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-gallery-title"
+            >
+              A gallery of creativity,<br />discipline, and motion.
+            </h2>
+            <div className="w-24 h-0.5 bg-destructive mx-auto" />
+          </div>
+
+          {/* Gallery Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12">
+            {galleryImages.map((image, index) => {
+              // Calculate parallax offset based on scroll position and frame index
+              const parallaxOffset = (scrollY - (galleryRef.current?.offsetTop || 0)) * (0.05 + (index % 3) * 0.02);
+              
+              return (
+                <div
+                  key={index}
+                  className="group relative aspect-[3/4] overflow-visible gallery-frame"
+                  style={{
+                    animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,
+                    transform: `translateY(${parallaxOffset}px)`,
+                    transition: 'transform 0.1s linear',
+                  }}
+                  data-testid={`gallery-frame-${index}`}
+                >
+                  {/* Frame Container - no hover scaling to prevent layout shifts */}
+                  <div className="relative w-full h-full">
+                    {/* Golden Frame Border */}
+                    <div className="absolute inset-0 border-4 border-primary/60 group-hover:border-primary group-hover:shadow-[0_0_30px_rgba(255,200,87,0.3)] transition-all duration-300 pointer-events-none z-10" />
+                    
+                    {/* Inner Shadow */}
+                    <div className="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.5)] group-hover:shadow-[inset_0_0_25px_rgba(0,0,0,0.6)] pointer-events-none z-10 transition-all duration-300" />
+                    
+                    {/* Image - no scaling, only brightness change */}
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      className="w-full h-full object-cover group-hover:brightness-110 transition-all duration-500"
+                    />
+                    
+                    {/* Spotlight Effect on Hover - creates depth without layout shift */}
+                    <div className="absolute inset-0 bg-gradient-radial from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
+                    
+                    {/* Gallery Lighting Effect - simulates museum spotlights */}
+                    <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-32 h-32 bg-primary/10 blur-3xl group-hover:bg-primary/25 transition-all duration-500 pointer-events-none" />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section 
+        id="about" 
+        className="py-20 md:py-32 px-4 bg-card/30 section-fade"
+        ref={(el) => (sectionsRef.current[1] = el)}
+      >
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <p 
+            className="text-xl md:text-2xl lg:text-3xl text-foreground/90 leading-relaxed"
+            data-testid="text-about-description"
+          >
+            Curators is a creative movement uniting editors and storytellers to craft, connect, and inspire. 
+            We believe creativity is innate — discovered by the individual, not taught.
+          </p>
+
+          <div className="w-16 h-0.5 bg-destructive mx-auto my-12" />
+
+          {/* Stats */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+            <div className="space-y-2">
+              <div className="text-5xl md:text-6xl font-bold text-primary" data-testid="text-stat-members">3,000</div>
+              <div className="text-lg text-muted-foreground">Community Members</div>
+            </div>
+            <div className="space-y-2">
+              <div className="text-5xl md:text-6xl font-bold text-primary" data-testid="text-stat-editors">50</div>
+              <div className="text-lg text-muted-foreground">Niche Editors</div>
+            </div>
+          </div>
+
+          {/* Vision */}
+          <div className="pt-12">
+            <p className="text-lg md:text-xl text-muted-foreground flex items-center justify-center gap-3 flex-wrap" data-testid="text-vision">
+              <span>Our Vision:</span>
+              <ArrowRight className="h-5 w-5 text-primary" />
+              <span className="text-primary font-semibold">10,000 Members</span>
+              <span>&</span>
+              <span className="text-primary font-semibold">200 Top Editors</span>
+            </p>
+            <p className="text-muted-foreground mt-2">Shaping the future of digital creativity</p>
+          </div>
+
+          <div className="pt-8">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="text-base px-8 py-6 border-primary/30 hover:border-primary"
+              data-testid="button-join-us-now"
+            >
+              <a href="https://discord.gg/QxjkvAq8NE" target="_blank" rel="noopener noreferrer">
+                JOIN US NOW
+                <ExternalLink className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Community Benefits Section */}
+      <section 
+        id="community" 
+        className="py-20 md:py-32 px-4 section-fade"
+        ref={(el) => (sectionsRef.current[2] = el)}
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 
+              className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-benefits-title"
+            >
+              Where Creativity Meets Craft
+            </h2>
+            <p className="text-lg text-muted-foreground">Join a community that nurtures your creative journey</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+            {/* Benefit 1 */}
+            <div className="group space-y-4 hover-elevate p-6 rounded-md transition-all duration-300" data-testid="card-benefit-tutorials">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-md bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                  <BookOpen className="h-6 w-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">Exclusive Tutorials & Challenges</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Access weekly tutorials, edit battles, and creative challenges. Learn from the best and push your boundaries.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Benefit 2 */}
+            <div className="group space-y-4 hover-elevate p-6 rounded-md transition-all duration-300" data-testid="card-benefit-mastery">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-md bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">Master Creative Thinking</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Learn beyond tools — discover your innate creativity and transform how you approach storytelling and editing.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Benefit 3 */}
+            <div className="group space-y-4 hover-elevate p-6 rounded-md transition-all duration-300" data-testid="card-benefit-collaboration">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-md bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                  <Users className="h-6 w-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">Collaborate with Top Editors</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Connect with 3,000+ members and 50 niche editors. Get feedback, collaborate on projects, and grow together.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Benefit 4 */}
+            <div className="group space-y-4 hover-elevate p-6 rounded-md transition-all duration-300" data-testid="card-benefit-monetization">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-md bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                  <Handshake className="h-6 w-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">Monetize Your Skills</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Gain opportunities to work with brands, participate in paid challenges, and turn your creativity into income.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center mt-12">
+            <Button
+              asChild
+              size="lg"
+              className="text-base px-10 py-6"
+              data-testid="button-explore-community"
+            >
+              <a href="https://discord.gg/QxjkvAq8NE" target="_blank" rel="noopener noreferrer">
+                EXPLORE COMMUNITY
+                <ExternalLink className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Sponsor Value Section */}
+      <section 
+        id="sponsors" 
+        className="py-20 md:py-32 px-4 bg-card/30 border-y border-destructive/20 section-fade"
+        ref={(el) => (sectionsRef.current[3] = el)}
+      >
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <h2 
+            className="font-serif text-4xl md:text-5xl font-bold text-foreground"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="text-sponsors-title"
+          >
+            For Sponsors & Partners
+          </h2>
+          
+          <div className="space-y-6 text-lg md:text-xl text-foreground/80 leading-relaxed">
+            <p data-testid="text-sponsor-value">
+              Unlock the potential of Mongolian editors and create massive digital engagement around 
+              storytelling and brand integration.
+            </p>
+            
+            <div className="bg-primary/5 border border-primary/20 rounded-md p-8 hover-elevate">
+              <p className="font-semibold text-primary text-2xl md:text-3xl mb-4">
+                100 Different Reels
+              </p>
+              <p className="text-foreground/70">
+                About your product from 100 different creative accounts. 
+                Authentic storytelling that reaches diverse audiences organically.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-6">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="text-base px-10 py-6 border-primary/30"
+              data-testid="button-partner-with-us"
+            >
+              <a href="https://discord.gg/QxjkvAq8NE" target="_blank" rel="noopener noreferrer">
+                PARTNER WITH US
+                <ExternalLink className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-background border-t border-primary/20 py-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          {/* Navigation Links */}
+          <div className="flex flex-wrap justify-center gap-6 md:gap-8 mb-8 text-sm md:text-base">
+            <button
+              onClick={() => scrollToSection('gallery')}
+              className="text-foreground/70 hover:text-primary transition-colors"
+              data-testid="link-footer-about"
+            >
+              About
+            </button>
+            <button
+              onClick={() => scrollToSection('community')}
+              className="text-foreground/70 hover:text-primary transition-colors"
+              data-testid="link-footer-community"
+            >
+              Community
+            </button>
+            <button
+              onClick={() => setChampionshipOpen(true)}
+              className="text-foreground/70 hover:text-primary transition-colors"
+              data-testid="link-footer-events"
+            >
+              Events
+            </button>
+            <a
+              href="https://discord.gg/QxjkvAq8NE"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground/70 hover:text-primary transition-colors"
+              data-testid="link-footer-contact"
+            >
+              Contact
+            </a>
+          </div>
+
+          {/* Social Icons */}
+          <div className="flex justify-center gap-6 mb-8">
+            <a
+              href="https://discord.gg/QxjkvAq8NE"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-md bg-primary/10 hover:bg-primary/20 transition-all hover-elevate"
+              aria-label="Discord"
+              data-testid="link-social-discord"
+            >
+              <SiDiscord className="h-5 w-5 text-primary" />
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61569425615113"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-md bg-primary/10 hover:bg-primary/20 transition-all hover-elevate"
+              aria-label="Facebook"
+              data-testid="link-social-facebook"
+            >
+              <SiFacebook className="h-5 w-5 text-primary" />
+            </a>
+            <a
+              href="https://www.tiktok.com/@curators.academy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-md bg-primary/10 hover:bg-primary/20 transition-all hover-elevate"
+              aria-label="TikTok"
+              data-testid="link-social-tiktok"
+            >
+              <SiTiktok className="h-5 w-5 text-primary" />
+            </a>
+            <a
+              href="https://www.instagram.com/curators_community_"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-md bg-primary/10 hover:bg-primary/20 transition-all hover-elevate"
+              aria-label="Instagram"
+              data-testid="link-social-instagram"
+            >
+              <SiInstagram className="h-5 w-5 text-primary" />
+            </a>
+          </div>
+
+          {/* Copyright */}
+          <div className="text-center text-sm text-muted-foreground" data-testid="text-copyright">
+            <p>Curators © 2025 — A Gallery of Modern Creativity</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Championship Modal */}
+      <Dialog open={championshipOpen} onOpenChange={setChampionshipOpen}>
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto" data-testid="dialog-championship">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-3xl md:text-4xl text-primary mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+              Short Editing Championship
+            </DialogTitle>
+            <DialogDescription className="text-base md:text-lg space-y-6 text-foreground/80">
+              <div>
+                <h3 className="text-xl font-semibold text-foreground mb-3">What is it?</h3>
+                <p className="leading-relaxed">
+                  A nationwide championship where Mongolia's best short-form editors compete in 3 rounds. 
+                  Each round features 100 reels showcasing the creative power behind viral content.
+                </p>
+              </div>
+
+              <div className="w-full h-0.5 bg-destructive/20" />
+
+              <div>
+                <h3 className="text-xl font-semibold text-foreground mb-3">Why now?</h3>
+                <p className="leading-relaxed">
+                  Short-form content is the most consumed media today. Editors are the creative power 
+                  behind viral content, yet their artistry often goes unrecognized. It's time to change that.
+                </p>
+              </div>
+
+              <div className="w-full h-0.5 bg-destructive/20" />
+
+              <div>
+                <h3 className="text-xl font-semibold text-foreground mb-3">Mission</h3>
+                <p className="leading-relaxed">
+                  Start a real creativity competition that doesn't care where you're from, what tools you use, 
+                  or how old you are. If you have a phone or computer, you can build art with your screen.
+                </p>
+              </div>
+
+              <div className="w-full h-0.5 bg-destructive/20" />
+
+              <div>
+                <h3 className="text-xl font-semibold text-foreground mb-3">For Sponsors</h3>
+                <p className="leading-relaxed">
+                  Unlock the potential of Mongolian editors and create massive digital engagement around 
+                  storytelling and brand integration. We can upload 100 different reels about your branding 
+                  (product) from 100 different accounts.
+                </p>
+              </div>
+
+              <div className="pt-6">
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full text-base py-6"
+                  data-testid="button-championship-join"
+                >
+                  <a href="https://discord.gg/QxjkvAq8NE" target="_blank" rel="noopener noreferrer">
+                    JOIN THE CHAMPIONSHIP
+                    <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+
+      {/* Custom Animations */}
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* Sequential hero entrance animations */
+        .hero-content {
+          opacity: 1;
+        }
+
+        .hero-badge {
+          animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-title {
+          animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-slogan {
+          animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-quote {
+          animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .hero-button {
+          animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        /* Section fade-in on scroll */
+        .section-fade {
+          opacity: 0;
+          transform: translateY(40px);
+          transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .section-fade.section-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        /* Gallery frame hover - prevent overflow */
+        .gallery-frame {
+          will-change: transform;
+        }
+
+        .bg-gradient-radial {
+          background: radial-gradient(circle, var(--tw-gradient-stops));
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        /* Optimize animations */
+        @media (prefers-reduced-motion: reduce) {
+          .hero-badge,
+          .hero-title,
+          .hero-slogan,
+          .hero-quote,
+          .hero-button,
+          .section-fade,
+          .gallery-frame {
+            animation: none;
+            transition: none;
+            opacity: 1;
+            transform: none;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
