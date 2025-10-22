@@ -175,45 +175,38 @@ export default function Home() {
 
           {/* Gallery Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12">
-            {galleryImages.map((image, index) => {
-              // Calculate parallax offset based on scroll position and frame index
-              const parallaxOffset = (scrollY - (galleryRef.current?.offsetTop || 0)) * (0.05 + (index % 3) * 0.02);
-              
-              return (
-                <div
-                  key={index}
-                  className="group relative aspect-[3/4] overflow-visible gallery-frame"
-                  style={{
-                    animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,
-                    transform: `translateY(${parallaxOffset}px)`,
-                    transition: 'transform 0.1s linear',
-                  }}
-                  data-testid={`gallery-frame-${index}`}
-                >
-                  {/* Frame Container - no hover scaling to prevent layout shifts */}
-                  <div className="relative w-full h-full">
-                    {/* Golden Frame Border */}
-                    <div className="absolute inset-0 border-4 border-primary/60 group-hover:border-primary group-hover:shadow-[0_0_30px_rgba(255,200,87,0.3)] transition-all duration-300 pointer-events-none z-10" />
-                    
-                    {/* Inner Shadow */}
-                    <div className="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.5)] group-hover:shadow-[inset_0_0_25px_rgba(0,0,0,0.6)] pointer-events-none z-10 transition-all duration-300" />
-                    
-                    {/* Image - no scaling, only brightness change */}
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      className="w-full h-full object-cover group-hover:brightness-110 transition-all duration-500"
-                    />
-                    
-                    {/* Spotlight Effect on Hover - creates depth without layout shift */}
-                    <div className="absolute inset-0 bg-gradient-radial from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
-                    
-                    {/* Gallery Lighting Effect - simulates museum spotlights */}
-                    <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-32 h-32 bg-primary/10 blur-3xl group-hover:bg-primary/25 transition-all duration-500 pointer-events-none" />
-                  </div>
+            {galleryImages.map((image, index) => (
+              <div
+                key={index}
+                className="group relative aspect-[3/4] overflow-visible gallery-frame"
+                style={{
+                  animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,
+                }}
+                data-testid={`gallery-frame-${index}`}
+              >
+                {/* Frame Container - no hover scaling to prevent layout shifts */}
+                <div className="relative w-full h-full">
+                  {/* Golden Frame Border */}
+                  <div className="absolute inset-0 border-4 border-primary/60 group-hover:border-primary group-hover:shadow-[0_0_30px_rgba(255,200,87,0.3)] transition-all duration-300 pointer-events-none z-10" />
+                  
+                  {/* Inner Shadow */}
+                  <div className="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.5)] group-hover:shadow-[inset_0_0_25px_rgba(0,0,0,0.6)] pointer-events-none z-10 transition-all duration-300" />
+                  
+                  {/* Image - no scaling, only brightness change */}
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover group-hover:brightness-110 transition-all duration-500"
+                  />
+                  
+                  {/* Spotlight Effect on Hover - creates depth without layout shift */}
+                  <div className="absolute inset-0 bg-gradient-radial from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
+                  
+                  {/* Gallery Lighting Effect - simulates museum spotlights */}
+                  <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-32 h-32 bg-primary/10 blur-3xl group-hover:bg-primary/25 transition-all duration-500 pointer-events-none" />
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>
