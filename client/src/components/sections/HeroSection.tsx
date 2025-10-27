@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import galleryPhoto from "@assets/file_00000000f12c61f8bc6a0ea3182dd5c1_1761564979013.png";
+import galleryHero from "@assets/448c1a73172350a12b5fcfdf5b9ede06_1761566269222.jpg";
 
 interface HeroSectionProps {
   scrollY: number;
@@ -14,7 +14,7 @@ export function HeroSection({ scrollY, onChampionshipClick }: HeroSectionProps) 
       <div 
         className="absolute inset-0"
         style={{
-          backgroundImage: `url(${galleryPhoto})`,
+          backgroundImage: `url(${galleryHero})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -23,7 +23,7 @@ export function HeroSection({ scrollY, onChampionshipClick }: HeroSectionProps) 
       />
       
       {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-black/65 pointer-events-none" />
+      <div className="absolute inset-0 bg-black/70 pointer-events-none" />
       
       {/* Golden radial glow for elegance */}
       <div 
@@ -41,31 +41,48 @@ export function HeroSection({ scrollY, onChampionshipClick }: HeroSectionProps) 
           CURATORS
         </h1>
 
-        {/* Welcome Message */}
+        {/* Slogan */}
         <p 
-          className="font-serif text-2xl sm:text-3xl md:text-4xl text-foreground/95 font-light hero-slogan"
+          className="font-serif text-2xl sm:text-3xl md:text-4xl text-foreground/90 font-light italic hero-slogan"
           style={{ fontFamily: 'Playfair Display, serif' }}
-          data-testid="text-welcome"
+          data-testid="text-slogan"
         >
-          Welcome to Curators.
+          Edit mind, not video.
         </p>
 
-        {/* Tagline */}
-        <p 
-          className="text-xl sm:text-2xl md:text-3xl text-foreground/90 font-light italic hero-quote max-w-3xl mx-auto"
-          style={{ fontFamily: 'Playfair Display, serif' }}
-          data-testid="text-tagline"
-        >
-          A gallery of creativity, discipline, and motion.
-        </p>
+        {/* Van Gogh Quote */}
+        <blockquote className="max-w-3xl mx-auto pt-6 hero-quote">
+          <p 
+            className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-light italic leading-relaxed"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="text-quote"
+          >
+            "We dream our paint and we paint our dream."
+          </p>
+          <footer className="text-sm md:text-base text-muted-foreground/70 mt-3" data-testid="text-quote-author">
+            — Vincent van Gogh
+          </footer>
+        </blockquote>
 
         {/* CTA Buttons */}
-        <div className="pt-8 hero-button flex flex-wrap items-center justify-center gap-6">
-          {/* JOIN COMMUNITY Button - Primary Golden */}
+        <div className="pt-8 hero-button flex flex-wrap items-center justify-center gap-4">
+          {/* Championship Button - Same Size, Left */}
+          <Button
+            size="lg"
+            onClick={onChampionshipClick}
+            className="text-base md:text-lg px-10 md:px-14 py-6 md:py-7 font-bold tracking-wider bg-destructive text-destructive-foreground border-2 border-destructive shadow-xl hover:shadow-destructive/50 transition-all duration-300"
+            style={{ fontFamily: 'Montserrat, sans-serif' }}
+            data-testid="badge-championship-banner"
+          >
+            <span>Championship</span>
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+
+          {/* JOIN COMMUNITY Button - Primary Golden, Same Size, Right */}
           <Button
             asChild
             size="lg"
-            className="text-base md:text-lg px-10 md:px-12 py-6 md:py-7 font-bold tracking-wider shadow-2xl hover:shadow-primary/60 transition-all duration-300"
+            className="text-base md:text-lg px-10 md:px-14 py-6 md:py-7 font-bold tracking-wider shadow-xl hover:shadow-primary/50 transition-all duration-300"
             style={{ fontFamily: 'Montserrat, sans-serif' }}
             data-testid="button-join-community"
           >
@@ -73,19 +90,6 @@ export function HeroSection({ scrollY, onChampionshipClick }: HeroSectionProps) 
               JOIN COMMUNITY
               <ExternalLink className="ml-2 h-5 w-5" />
             </a>
-          </Button>
-
-          {/* WATCH TRAILER Button - Secondary Outlined */}
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={onChampionshipClick}
-            className="text-base md:text-lg px-10 md:px-12 py-6 md:py-7 font-bold tracking-wider border-2 border-primary text-primary bg-transparent hover:bg-primary/10 shadow-2xl hover:shadow-primary/40 transition-all duration-300"
-            style={{ fontFamily: 'Montserrat, sans-serif' }}
-            data-testid="button-watch-trailer"
-          >
-            <span>WATCH TRAILER</span>
-            <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>
 

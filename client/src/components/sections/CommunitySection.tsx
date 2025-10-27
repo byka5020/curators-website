@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Users, BookOpen, Handshake, TrendingUp, ExternalLink } from "lucide-react";
+import galleryCommunity from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
 
 interface CommunitySectionProps {
   sectionRef: (el: HTMLElement | null) => void;
@@ -39,7 +40,16 @@ export function CommunitySection({ sectionRef }: CommunitySectionProps) {
       className="py-20 md:py-32 px-4 relative section-fade z-10"
       ref={sectionRef}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-card/30 to-background" />
+      {/* Gallery Background */}
+      <div 
+        className="absolute inset-0 opacity-15"
+        style={{
+          backgroundImage: `url(${galleryCommunity})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/88 to-background/95" />
       
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16 md:mb-24">

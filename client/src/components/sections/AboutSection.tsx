@@ -1,4 +1,5 @@
 import { BookOpen } from "lucide-react";
+import galleryAbout from "@assets/ac23f5388e98da6184aa94e256622125_1761566269222.jpg";
 
 interface AboutSectionProps {
   sectionRef: (el: HTMLElement | null) => void;
@@ -11,7 +12,16 @@ export function AboutSection({ sectionRef }: AboutSectionProps) {
       className="py-20 md:py-32 px-4 relative section-fade z-10"
       ref={sectionRef}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-card/40 to-background/90" />
+      {/* Gallery Background */}
+      <div 
+        className="absolute inset-0 opacity-20"
+        style={{
+          backgroundImage: `url(${galleryAbout})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/90 to-background/95" />
       
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/10 border-2 border-primary/30 mb-8">
