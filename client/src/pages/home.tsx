@@ -5,6 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Users, BookOpen, Handshake, TrendingUp, ExternalLink } from "lucide-react";
 import { SiDiscord, SiFacebook, SiTiktok, SiInstagram } from "react-icons/si";
 
+// Import gallery hall backgrounds
+import galleryHall1 from "@assets/generated_images/Elegant_museum_gallery_hall_038939d4.png";
+import galleryHall2 from "@assets/generated_images/Luxury_gallery_with_navy_walls_96ccaa7b.png";
+import galleryHall3 from "@assets/generated_images/Modern_museum_corridor_night_dfb94ec8.png";
+
 // Import gallery images
 import starryNight from "@assets/generated_images/Starry_Night_inspired_abstract_18eec712.png";
 import filmEditing from "@assets/generated_images/Film_editing_vintage_graphic_8e7ef15a.png";
@@ -74,13 +79,35 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <div className="min-h-screen bg-background overflow-x-hidden relative">
+      {/* Global Art Gallery Background */}
+      <div 
+        className="fixed inset-0 z-0 opacity-20"
+        style={{
+          backgroundImage: `url(${galleryHall1})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      />
+      <div className="fixed inset-0 z-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
+
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 py-20">
-        {/* Vignette overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/40 pointer-events-none" />
+      <section className="relative min-h-screen flex items-center justify-center px-4 py-20 z-10">
+        {/* Hero Gallery Background */}
         <div 
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none"
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: `url(${galleryHall2})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            transform: `translateY(${scrollY * 0.3}px)`,
+          }}
+        />
+        {/* Dark overlay for readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background pointer-events-none" />
+        <div 
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none"
           style={{ transform: `translateY(${scrollY * 0.5}px)` }}
         />
         
@@ -158,10 +185,22 @@ export default function Home() {
       {/* Gallery Section */}
       <section 
         id="gallery" 
-        className="py-20 md:py-32 px-4 relative section-fade"
+        className="py-20 md:py-32 px-4 relative section-fade z-10"
         ref={(el) => (sectionsRef.current[0] = el)}
       >
-        <div className="max-w-7xl mx-auto" ref={galleryRef}>
+        {/* Gallery Section Background */}
+        <div 
+          className="absolute inset-0 opacity-15"
+          style={{
+            backgroundImage: `url(${galleryHall3})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundAttachment: 'fixed',
+          }}
+        />
+        <div className="absolute inset-0 bg-background/85" />
+        
+        <div className="max-w-7xl mx-auto relative z-10" ref={galleryRef}>
           <div className="text-center mb-16 md:mb-24">
             <h2 
               className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6"
@@ -184,26 +223,26 @@ export default function Home() {
                 }}
                 data-testid={`gallery-frame-${index}`}
               >
-                {/* Frame Container - no hover scaling to prevent layout shifts */}
-                <div className="relative w-full h-full">
-                  {/* Golden Frame Border */}
-                  <div className="absolute inset-0 border-4 border-primary/60 group-hover:border-primary group-hover:shadow-[0_0_30px_rgba(255,200,87,0.3)] transition-all duration-300 pointer-events-none z-10" />
-                  
-                  {/* Inner Shadow */}
-                  <div className="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.5)] group-hover:shadow-[inset_0_0_25px_rgba(0,0,0,0.6)] pointer-events-none z-10 transition-all duration-300" />
+                {/* Frame Container - museum-style golden frame */}
+                <div className="relative w-full h-full border-4 border-primary group-hover:border-primary group-hover:shadow-[0_0_40px_rgba(255,200,87,0.6)] transition-all duration-300 bg-black">
+                  {/* Inner Shadow for depth */}
+                  <div className="absolute inset-0 shadow-[inset_0_0_30px_rgba(0,0,0,0.7)] group-hover:shadow-[inset_0_0_35px_rgba(0,0,0,0.8)] transition-all duration-300 pointer-events-none z-10" />
                   
                   {/* Image - no scaling, only brightness change */}
                   <img
                     src={image.src}
                     alt={image.alt}
-                    className="w-full h-full object-cover group-hover:brightness-110 transition-all duration-500"
+                    className="w-full h-full object-cover group-hover:brightness-125 group-hover:contrast-110 transition-all duration-500"
                   />
                   
-                  {/* Spotlight Effect on Hover - creates depth without layout shift */}
-                  <div className="absolute inset-0 bg-gradient-radial from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
+                  {/* Spotlight Effect on Hover */}
+                  <div className="absolute inset-0 bg-gradient-radial from-primary/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
                   
-                  {/* Gallery Lighting Effect - simulates museum spotlights */}
-                  <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-32 h-32 bg-primary/10 blur-3xl group-hover:bg-primary/25 transition-all duration-500 pointer-events-none" />
+                  {/* Museum spotlight from above */}
+                  <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-48 h-48 bg-primary/15 blur-3xl group-hover:bg-primary/30 transition-all duration-500 pointer-events-none" />
+                  
+                  {/* Gallery wall light reflection */}
+                  <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 </div>
               </div>
             ))}
@@ -214,7 +253,7 @@ export default function Home() {
       {/* About Section */}
       <section 
         id="about" 
-        className="py-20 md:py-32 px-4 bg-card/30 section-fade"
+        className="py-20 md:py-32 px-4 bg-card/30 section-fade relative z-10"
         ref={(el) => (sectionsRef.current[1] = el)}
       >
         <div className="max-w-4xl mx-auto text-center space-y-8">
@@ -272,7 +311,7 @@ export default function Home() {
       {/* Community Benefits Section */}
       <section 
         id="community" 
-        className="py-20 md:py-32 px-4 section-fade"
+        className="py-20 md:py-32 px-4 section-fade relative z-10"
         ref={(el) => (sectionsRef.current[2] = el)}
       >
         <div className="max-w-6xl mx-auto">
@@ -368,7 +407,7 @@ export default function Home() {
       {/* Sponsor Value Section */}
       <section 
         id="sponsors" 
-        className="py-20 md:py-32 px-4 bg-card/30 border-y border-destructive/20 section-fade"
+        className="py-20 md:py-32 px-4 bg-card/30 border-y border-destructive/20 section-fade relative z-10"
         ref={(el) => (sectionsRef.current[3] = el)}
       >
         <div className="max-w-4xl mx-auto text-center space-y-8">
