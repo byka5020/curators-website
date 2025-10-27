@@ -5,10 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Users, BookOpen, Handshake, TrendingUp, ExternalLink } from "lucide-react";
 import { SiDiscord, SiFacebook, SiTiktok, SiInstagram } from "react-icons/si";
 
-// Import gallery hall backgrounds
-import galleryHall1 from "@assets/generated_images/Elegant_museum_gallery_hall_038939d4.png";
-import galleryHall2 from "@assets/generated_images/Luxury_gallery_with_navy_walls_96ccaa7b.png";
-import galleryHall3 from "@assets/generated_images/Modern_museum_corridor_night_dfb94ec8.png";
+// Import user's art gallery backgrounds
+import galleryBg1 from "@assets/448c1a73172350a12b5fcfdf5b9ede06_1761563180255.jpg";
+import galleryBg2 from "@assets/ac23f5388e98da6184aa94e256622125_1761563180255.jpg";
+import galleryBg3 from "@assets/501a3423af1aef06a5542c8cc008949d_1761563180255.jpg";
+import galleryBg4 from "@assets/a0fe58abd88c5c43397ed500dfdfdaad (1)_1761563180255.jpg";
+import galleryBg5 from "@assets/0f92fe7f16607640da4a9a5213cedc30_1761563180255.jpg";
 
 // Import gallery images
 import starryNight from "@assets/generated_images/Starry_Night_inspired_abstract_18eec712.png";
@@ -82,23 +84,23 @@ export default function Home() {
     <div className="min-h-screen bg-background overflow-x-hidden relative">
       {/* Global Art Gallery Background */}
       <div 
-        className="fixed inset-0 z-0 opacity-20"
+        className="fixed inset-0 z-0 opacity-25"
         style={{
-          backgroundImage: `url(${galleryHall1})`,
+          backgroundImage: `url(${galleryBg1})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
         }}
       />
-      <div className="fixed inset-0 z-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
+      <div className="fixed inset-0 z-0 bg-gradient-to-b from-background/75 via-background/85 to-background" />
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center px-4 py-20 z-10">
         {/* Hero Gallery Background */}
         <div 
-          className="absolute inset-0 opacity-30"
+          className="absolute inset-0 opacity-35"
           style={{
-            backgroundImage: `url(${galleryHall2})`,
+            backgroundImage: `url(${galleryBg4})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             transform: `translateY(${scrollY * 0.3}px)`,
@@ -112,22 +114,9 @@ export default function Home() {
         />
         
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8 hero-content">
-          {/* Championship Banner */}
-          <div className="mb-12 hero-badge">
-            <Badge 
-              variant="outline" 
-              className="text-sm md:text-base px-4 md:px-6 py-2 border-primary/30 bg-primary/5 hover-elevate cursor-pointer transition-all duration-300"
-              onClick={() => setChampionshipOpen(true)}
-              data-testid="badge-championship-banner"
-            >
-              <span className="text-primary font-semibold tracking-wide">Coming: Short Editing Championship</span>
-              <ArrowRight className="ml-2 h-4 w-4 text-primary" />
-            </Badge>
-          </div>
-
           {/* Main Title */}
           <h1 
-            className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-foreground tracking-tight leading-none hero-title"
+            className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-foreground tracking-tight leading-none hero-title mb-8"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-hero-title"
           >
@@ -157,12 +146,26 @@ export default function Home() {
             </footer>
           </blockquote>
 
-          {/* CTA Button */}
-          <div className="pt-8 hero-button">
+          {/* CTA Buttons */}
+          <div className="pt-8 hero-button flex flex-wrap items-center justify-center gap-4">
+            {/* Championship Button - Secondary, Left */}
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => setChampionshipOpen(true)}
+              className="text-sm md:text-base px-6 md:px-8 py-5 md:py-6 border-destructive/40 text-destructive hover:bg-destructive/10 hover:border-destructive transition-all duration-300"
+              style={{ fontFamily: 'Montserrat, sans-serif' }}
+              data-testid="badge-championship-banner"
+            >
+              <span className="font-semibold tracking-wide">Championship</span>
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+
+            {/* JOIN COMMUNITY Button - Primary, Main */}
             <Button
               asChild
               size="lg"
-              className="text-base md:text-lg px-8 md:px-12 py-6 md:py-7 font-bold tracking-wider shadow-xl hover:shadow-2xl transition-all duration-300"
+              className="text-base md:text-lg px-10 md:px-14 py-6 md:py-7 font-bold tracking-wider shadow-2xl hover:shadow-primary/50 transition-all duration-300"
               style={{ fontFamily: 'Montserrat, sans-serif' }}
               data-testid="button-join-community"
             >
@@ -190,9 +193,9 @@ export default function Home() {
       >
         {/* Gallery Section Background */}
         <div 
-          className="absolute inset-0 opacity-15"
+          className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: `url(${galleryHall3})`,
+            backgroundImage: `url(${galleryBg2})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundAttachment: 'fixed',
@@ -545,64 +548,65 @@ export default function Home() {
       <Dialog open={championshipOpen} onOpenChange={setChampionshipOpen}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto" data-testid="dialog-championship">
           <DialogHeader>
-            <DialogTitle className="font-serif text-3xl md:text-4xl text-primary mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <DialogTitle className="font-serif text-3xl md:text-4xl text-primary mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
               Short Editing Championship
             </DialogTitle>
-            <DialogDescription className="text-base md:text-lg space-y-6 text-foreground/80">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground mb-3">What is it?</h3>
-                <p className="leading-relaxed">
-                  A nationwide championship where Mongolia's best short-form editors compete in 3 rounds. 
-                  Each round features 100 reels showcasing the creative power behind viral content.
-                </p>
-              </div>
-
-              <div className="w-full h-0.5 bg-destructive/20" />
-
-              <div>
-                <h3 className="text-xl font-semibold text-foreground mb-3">Why now?</h3>
-                <p className="leading-relaxed">
-                  Short-form content is the most consumed media today. Editors are the creative power 
-                  behind viral content, yet their artistry often goes unrecognized. It's time to change that.
-                </p>
-              </div>
-
-              <div className="w-full h-0.5 bg-destructive/20" />
-
-              <div>
-                <h3 className="text-xl font-semibold text-foreground mb-3">Mission</h3>
-                <p className="leading-relaxed">
-                  Start a real creativity competition that doesn't care where you're from, what tools you use, 
-                  or how old you are. If you have a phone or computer, you can build art with your screen.
-                </p>
-              </div>
-
-              <div className="w-full h-0.5 bg-destructive/20" />
-
-              <div>
-                <h3 className="text-xl font-semibold text-foreground mb-3">For Sponsors</h3>
-                <p className="leading-relaxed">
-                  Unlock the potential of Mongolian editors and create massive digital engagement around 
-                  storytelling and brand integration. We can upload 100 different reels about your branding 
-                  (product) from 100 different accounts.
-                </p>
-              </div>
-
-              <div className="pt-6">
-                <Button
-                  asChild
-                  size="lg"
-                  className="w-full text-base py-6"
-                  data-testid="button-championship-join"
-                >
-                  <a href="https://discord.gg/QxjkvAq8NE" target="_blank" rel="noopener noreferrer">
-                    JOIN THE CHAMPIONSHIP
-                    <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </div>
-            </DialogDescription>
           </DialogHeader>
+          
+          <div className="text-base md:text-lg space-y-6 text-foreground/80 mt-4">
+            <div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">What is it?</h3>
+              <p className="leading-relaxed">
+                A nationwide championship where Mongolia's best short-form editors compete in 3 rounds. 
+                Each round features 100 reels showcasing the creative power behind viral content.
+              </p>
+            </div>
+
+            <div className="w-full h-0.5 bg-destructive/20" />
+
+            <div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Why now?</h3>
+              <p className="leading-relaxed">
+                Short-form content is the most consumed media today. Editors are the creative power 
+                behind viral content, yet their artistry often goes unrecognized. It's time to change that.
+              </p>
+            </div>
+
+            <div className="w-full h-0.5 bg-destructive/20" />
+
+            <div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Mission</h3>
+              <p className="leading-relaxed">
+                Start a real creativity competition that doesn't care where you're from, what tools you use, 
+                or how old you are. If you have a phone or computer, you can build art with your screen.
+              </p>
+            </div>
+
+            <div className="w-full h-0.5 bg-destructive/20" />
+
+            <div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">For Sponsors</h3>
+              <p className="leading-relaxed">
+                Unlock the potential of Mongolian editors and create massive digital engagement around 
+                storytelling and brand integration. We can upload 100 different reels about your branding 
+                (product) from 100 different accounts.
+              </p>
+            </div>
+
+            <div className="pt-6">
+              <Button
+                asChild
+                size="lg"
+                className="w-full text-base py-6"
+                data-testid="button-championship-join"
+              >
+                <a href="https://discord.gg/QxjkvAq8NE" target="_blank" rel="noopener noreferrer">
+                  JOIN THE CHAMPIONSHIP
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
 
@@ -624,24 +628,20 @@ export default function Home() {
           opacity: 1;
         }
 
-        .hero-badge {
-          animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-
         .hero-title {
-          animation: fadeInUp 1s ease-out 0.4s both;
+          animation: fadeInUp 1s ease-out 0.2s both;
         }
 
         .hero-slogan {
-          animation: fadeInUp 1s ease-out 0.6s both;
+          animation: fadeInUp 1s ease-out 0.4s both;
         }
 
         .hero-quote {
-          animation: fadeInUp 1s ease-out 0.8s both;
+          animation: fadeInUp 1s ease-out 0.6s both;
         }
 
         .hero-button {
-          animation: fadeInUp 1s ease-out 1s both;
+          animation: fadeInUp 1s ease-out 0.8s both;
         }
 
         /* Section fade-in on scroll */
@@ -671,7 +671,6 @@ export default function Home() {
 
         /* Optimize animations */
         @media (prefers-reduced-motion: reduce) {
-          .hero-badge,
           .hero-title,
           .hero-slogan,
           .hero-quote,
