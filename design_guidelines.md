@@ -1,205 +1,140 @@
-# Curators Community Landing Page - Design Guidelines
+# Curators Community Design Guidelines
 
-## Design Approach
-**Reference-Based Approach**: Art museum/gallery aesthetic inspired by institutions like the MoMA, Louvre, and Guggenheim digital experiences, combined with modern creative portfolio sites like Behance and Awwwards-winning projects. The design should evoke the feeling of entering a prestigious art gallery showcasing digital creativity.
-
-## Core Design Principles
-1. **Museum Ambiance**: Dark, dramatic spaces with strategic lighting on displayed works
-2. **Cinematic Experience**: Smooth transitions, parallax effects, and visual storytelling
-3. **Minimalist Luxury**: Clean layouts with elegant golden accents and refined details
-4. **Complete & Purposeful**: Every section, frame, and button serves a clear function
-
----
+## Design Philosophy
+A clean, elegant digital art community website featuring a sophisticated black and gold aesthetic. The design emphasizes simplicity, readability, and a welcoming atmosphere for video editors and content creators.
 
 ## Color Palette
 
 ### Primary Colors
-- **Deep Navy Blue**: 213 77% 16% (main backgrounds, canvas)
-- **Golden Yellow**: 42 100% 67% (CTAs, accents, frame highlights)
-- **Soft Gray**: 0 0% 90% (secondary text, dividers)
-- **Rich Burgundy**: 351 51% 36% (accent lines, section separators)
+- **Pure Black** (#000000 / rgb(0, 0, 0)) - Main backgrounds, creating depth and sophistication
+- **Warm Gold** (#D4AF37 / rgb(212, 175, 55)) - Primary accents, buttons, highlights, brand elements
+- **Soft White** (#FFFFFF / rgb(255, 255, 255)) - Primary text on dark backgrounds
 
-### Dark Mode Implementation
-All sections use dark backgrounds (deep navy) with golden spotlights and warm accent lighting to simulate gallery atmosphere. Text is soft gray with golden highlights for emphasis.
+### Secondary Colors
+- **Charcoal Gray** (#1A1A1A / rgb(26, 26, 26)) - Card backgrounds, elevated surfaces
+- **Medium Gray** (#808080 / rgb(128, 128, 128)) - Secondary text, muted elements
+- **Light Gray** (#B0B0B0 / rgb(176, 176, 176)) - Tertiary text, subtle borders
 
----
+### Usage Guidelines
+- **Backgrounds**: Pure black for main areas, charcoal for cards/sections
+- **Text**: White for headings, light gray for body text, medium gray for captions
+- **Accents**: Warm gold for CTAs, highlights, borders, brand elements
+- **NO navy blue or burgundy/red colors** - keep palette minimal and elegant
 
 ## Typography
 
 ### Font Families
-- **Headings**: Playfair Display (serif, elegant, museum-quality)
-- **Body Text**: Inter (primary) or Lato (fallback)
-- **Buttons/CTAs**: Montserrat (bold, all caps for emphasis)
+- **Headings**: Playfair Display (serif) - elegant, sophisticated
+- **Body**: Inter (sans-serif) - clean, highly readable
+- **Accents**: Montserrat (sans-serif) - buttons and CTAs
 
-### Type Scale
-- **Hero Title**: 72-96px (desktop), 48-56px (mobile) - Playfair Display
-- **Section Headings**: 48-60px (desktop), 36-42px (mobile)
-- **Subheadings**: 24-32px
-- **Body Text**: 16-18px with 1.6-1.8 line height
-- **Button Text**: 14-16px, uppercase, letter-spacing: 2px
+### Hierarchy
+- **H1**: 3.5rem - 4.5rem, Playfair Display, Gold or White
+- **H2**: 2.5rem - 3rem, Playfair Display, Gold or White
+- **H3**: 1.75rem - 2rem, Playfair Display, White
+- **Body**: 1rem - 1.125rem, Inter, Light Gray
+- **Small**: 0.875rem, Inter, Medium Gray
 
----
+## Spacing System
+- **Small**: 0.5rem - 1rem
+- **Medium**: 1.5rem - 2rem
+- **Large**: 3rem - 4rem
+- **XL**: 5rem - 6rem
 
-## Layout System
+Consistent spacing creates visual rhythm and hierarchy.
 
-### Spacing Units
-Use Tailwind spacing: **4, 8, 12, 16, 20, 24, 32** for consistency
-- Section padding: `py-20` to `py-32` (desktop), `py-12` to `py-16` (mobile)
-- Component gaps: `gap-8` to `gap-12`
-- Golden frame spacing: `p-4` internal padding, `gap-6` between frames
+## Component Patterns
 
-### Container Widths
-- Full-width sections: `w-full` with inner `max-w-7xl`
-- Content sections: `max-w-6xl`
-- Text-heavy content: `max-w-4xl`
+### Buttons
+- **Primary**: Gold background, black text, medium padding
+- **Secondary**: Gold border, gold text, transparent background
+- **Sizes**: Consistent height (min-h-12 for standard buttons)
+- **Hover**: Subtle brightness increase, smooth transitions
 
----
+### Cards
+- Charcoal background (#1A1A1A)
+- Subtle border or no border (minimal design)
+- Medium padding (1.5rem - 2rem)
+- Hover: Subtle elevation or brightness change
 
-## Component Library
+### Sections
+- Full-width layouts
+- Generous vertical padding (4rem - 6rem)
+- Clean separation with subtle dividers or spacing
+- Background: Pure black or slight gradient overlay on gallery photo
 
-### 1. Hero Section
-- Full viewport height (100vh)
-- Centered content with dark gallery background image
-- Large "CURATORS" title in Playfair Display with golden glow effect
-- Slogan beneath: "Edit mind, not video." in lighter weight
-- Van Gogh quote in elegant italics below
-- Single golden CTA button: "JOIN COMMUNITY" with glow hover effect
-- Subtle vignette overlay darkening edges
+## Background & Imagery
 
-### 2. Championship Banner
-- Sticky or prominent banner near top
-- Text: "Coming: Short Editing Championship" in Montserrat
-- Clickable with "LEARN MORE" button
-- Expands to reveal: 3 rounds structure, 100 reels detail, mission statement, sponsor benefits
-- Uses burgundy accent line separators
-- "BECOME A SPONSOR" secondary button
+### Gallery Photo Background
+- Use the authentic art gallery photo (`file_00000000f12c61f8bc6a0ea3182dd5c1_1761564979013.png`) as the main background
+- Apply dark overlay (black with 50-70% opacity) to ensure text readability
+- Use CSS `background-size: cover` and `background-position: center`
+- Optional: Parallax scrolling effect for depth
 
-### 3. Gallery Wall Section
-- 6-9 golden ornate frames arranged asymmetrically (museum wall layout)
-- Frames contain:
-  - Van Gogh-inspired abstract art pieces
-  - Editing-themed graphics (film strips, play buttons, creative tools)
-  - Vintage portrait silhouettes in navy/golden tones
-  - Typography art featuring editing quotes
-  - Abstract geometric patterns in brand colors
-- Each frame: 2-3px golden border, subtle inner shadow
-- Hover effects: gentle 1.05x scale, golden spotlight glow, increased shadow depth
-- Parallax scrolling: frames move at different speeds
-- Dark wall texture background with subtle grain
+### Image Treatment
+- NO ornate frames or borders around images
+- Clean, simple presentation
+- Subtle shadows or glows for depth (optional)
+- Maintain aspect ratios
 
-### 4. About Section
-- Title: "A gallery of creativity, discipline, and motion" (Playfair Display)
-- Mission statement paragraph with generous line height
-- Community stats in golden highlighted boxes: "3,000 Members" "50 Niche Editors"
-- Vision: "→ 10,000 Members, 200 Top Editors"
-- Burgundy horizontal divider line
-- "JOIN US NOW" golden button
+## Layout Principles
 
-### 5. Community Benefits
-- Grid layout: 2x2 on desktop, single column mobile
-- Each benefit card:
-  - Icon (minimal, golden)
-  - Heading in Playfair Display
-  - Description text
-  - Subtle hover state with burgundy underline
-- Benefits: Tutorials, Challenges, Collaboration, Monetization
-- "EXPLORE COMMUNITY" button at bottom
+### Single-Scroll Landing Page
+1. **Hero Section**: Large, impactful with gallery photo background
+2. **Value Propositions**: 3-column grid showcasing community benefits
+3. **Community Highlights**: Testimonials, metrics, or member spotlights
+4. **Championship/Events**: Call-to-action for upcoming events
+5. **Join Section**: Newsletter signup or Discord invitation
+6. **Footer**: Social links, copyright, minimal information
 
-### 6. Sponsor Value Section
-- Dark background with burgundy accent border
-- Headline: "For Sponsors & Partners"
-- Value proposition: "100 different reels about your product from 100 accounts"
-- Engagement metrics and creative potential
-- "PARTNER WITH US" golden outlined button
+### Responsive Design
+- Mobile-first approach
+- Stack columns on mobile
+- Maintain generous spacing
+- Ensure buttons and text remain readable
 
-### 7. Footer
-- Gold-on-navy elegant layout
-- Navigation links: About | Community | Events | Contact (horizontal)
-- Social media icon row: Discord, Facebook, TikTok, Instagram (all functional)
-- Copyright: "Curators © 2025 — A Gallery of Modern Creativity"
-- Thin golden top border
+## Interactions & Animations
 
----
-
-## Animations & Interactions
+### Hover Effects
+- Subtle brightness or opacity changes
+- Smooth transitions (300-500ms)
+- NO dramatic transformations or layout shifts
 
 ### Scroll Animations
-- Fade-in on scroll for sections (opacity 0 → 1)
-- Gallery frames parallax at 0.5x-0.8x scroll speed
-- Smooth scroll behavior for anchor links
+- Fade-in effects for sections (optional)
+- Parallax on background (subtle)
+- Smooth scrolling behavior
 
-### Hover States
-- Buttons: golden glow intensifies, slight scale (1.02x)
-- Gallery frames: zoom 1.05x, spotlight effect, shadow depth increases
-- Links: golden underline slides in from left
+### Accessibility
+- Maintain AA contrast ratios (4.5:1 for body text, 3:1 for large text)
+- Ensure golden accents on black meet contrast requirements
+- Provide focus states for keyboard navigation
 
-### Page Load
-- Hero content fades in sequentially (title → slogan → quote → button)
-- Gallery frames animate in with staggered delays
+## Brand Voice
 
----
+### Tone
+- Professional yet welcoming
+- Inspiring and aspirational
+- Community-focused
+- Encouraging creativity and collaboration
 
-## Images
+### Messaging
+- Emphasize community, learning, and growth
+- Highlight the creative process and storytelling
+- Celebrate digital artistry and editing craft
+- Invite participation and connection
 
-### Hero Background
-Large, high-resolution dark art gallery interior image featuring:
-- Dimly lit gallery space with spotlights on walls
-- Dark navy/black tones with warm golden accent lighting
-- Subtle depth and perspective
-- Slight blur/vignette for text readability overlay
+## Don'ts
+- ❌ NO navy blue backgrounds
+- ❌ NO burgundy/red accents
+- ❌ NO ornate frames or museum-style gallery presentation
+- ❌ NO overly complex layouts
+- ❌ NO cluttered sections
 
-### Gallery Frame Content (9 images needed)
-1. Van Gogh "Starry Night" inspired abstract in navy/gold
-2. Film strip graphic with golden highlights
-3. Vintage portrait silhouette with burgundy accent
-4. Typography art: "Edit mind, not video" in artistic layout
-5. Geometric abstract pattern (circles/triangles) in brand colors
-6. Creative tool icons (pen, brush, scissors) arranged artistically
-7. Abstract wave/motion graphic suggesting video editing
-8. Minimalist landscape in navy/gold/burgundy tones
-9. Artistic rendering of play button with golden rays
-
-All gallery images should maintain 3:4 or 4:5 portrait orientation, consistent with traditional gallery artwork framing.
-
----
-
-## Responsive Behavior
-
-### Desktop (1024px+)
-- Full parallax and animation effects
-- 3-column gallery grid
-- Side-by-side layouts for benefits
-
-### Tablet (768-1023px)
-- 2-column gallery grid
-- Reduced parallax intensity
-- Stacked benefit cards
-
-### Mobile (<768px)
-- Single column layouts
-- Gallery frames in 1-2 column grid
-- Simplified animations
-- Hamburger menu if navigation exists
-- Reduced vertical spacing (py-12 instead of py-24)
-
----
-
-## Accessibility
-
-- Minimum contrast ratio 4.5:1 for body text (soft gray on navy)
-- Focus states: golden outline on interactive elements
-- Alt text for all gallery images
-- Keyboard navigation for all buttons and links
-- Smooth scroll with reduced motion option respected
-
----
-
-## Brand Voice Integration
-
-Every text element should embody:
-- **Noble & Inspiring**: Elevated language befitting an art institution
-- **Inclusive**: Welcoming all creators regardless of background
-- **Thoughtful**: Philosophical depth in messaging about creativity
-- **Professional**: Polished and refined presentation
-
-Example copy tone: "Step into a gallery where minds are canvases and edits are brushstrokes. Here, creativity is not taught—it is discovered, nurtured, and celebrated."
+## Do's
+- ✅ Keep it simple and clean
+- ✅ Use black and gold exclusively for brand colors
+- ✅ Focus on community and creativity
+- ✅ Maintain elegant, sophisticated aesthetic
+- ✅ Ensure excellent readability
+- ✅ Use the gallery photo as an atmospheric background
