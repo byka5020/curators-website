@@ -1,11 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { GallerySection } from "@/components/sections/GallerySection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { CommunitySection } from "@/components/sections/CommunitySection";
 import { Footer } from "@/components/sections/Footer";
 import { ChampionshipModal } from "@/components/modals/ChampionshipModal";
-import galleryBg1 from "@assets/448c1a73172350a12b5fcfdf5b9ede06_1761563180255.jpg";
 
 export default function Home() {
   const [championshipOpen, setChampionshipOpen] = useState(false);
@@ -48,32 +46,17 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden relative">
-      {/* Global Art Gallery Background */}
-      <div 
-        className="fixed inset-0 z-0 opacity-25"
-        style={{
-          backgroundImage: `url(${galleryBg1})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      />
-      <div className="fixed inset-0 z-0 bg-gradient-to-b from-background/75 via-background/85 to-background" />
-
-      {/* Hero Section */}
+      {/* Hero Section with Full Gallery Background */}
       <HeroSection 
         scrollY={scrollY} 
         onChampionshipClick={() => setChampionshipOpen(true)} 
       />
 
-      {/* Gallery Section */}
-      <GallerySection sectionRef={handleSectionRef(0)} />
-
       {/* About Section */}
-      <AboutSection sectionRef={handleSectionRef(1)} />
+      <AboutSection sectionRef={handleSectionRef(0)} />
 
       {/* Community Section */}
-      <CommunitySection sectionRef={handleSectionRef(2)} />
+      <CommunitySection sectionRef={handleSectionRef(1)} />
 
       {/* Footer */}
       <Footer />
@@ -128,14 +111,6 @@ export default function Home() {
           transform: translateY(0);
         }
 
-        .gallery-frame {
-          will-change: transform;
-        }
-
-        .bg-gradient-radial {
-          background: radial-gradient(circle, var(--tw-gradient-stops));
-        }
-
         html {
           scroll-behavior: smooth;
         }
@@ -145,8 +120,7 @@ export default function Home() {
           .hero-slogan,
           .hero-quote,
           .hero-button,
-          .section-fade,
-          .gallery-frame {
+          .section-fade {
             animation: none;
             transition: none;
             opacity: 1;
