@@ -2,7 +2,7 @@
 
 ## Overview
 
-A cinematic, art gallery-inspired landing page for the Curators community - a creative movement for digital editors, storytellers, and artists. The application features a museum-like aesthetic with dark backgrounds, golden accents, and sophisticated animations inspired by institutions like MoMA and the Louvre. Built with React, TypeScript, and modern UI components, it provides an immersive experience that combines visual storytelling with community engagement.
+A clean, elegant landing page for the Curators community - a creative movement for digital editors, storytellers, and artists. The application features a sophisticated black and gold aesthetic with a beautiful gallery photo background, creating an immersive yet simple experience that emphasizes community engagement. Built with React, TypeScript, and modern UI components.
 
 ## User Preferences
 
@@ -25,9 +25,10 @@ Preferred communication style: Simple, everyday language.
 - Design system follows "New York" style preset with custom color palette
 
 **Styling Approach**
-- Dark mode by default, implementing museum/gallery aesthetic
-- Custom color palette: Deep Navy Blue (#0B2545), Golden Yellow (#FFC857), Soft Gray (#E5E5E5), Rich Burgundy (#8B2E3B)
-- Typography: Playfair Display for headings, Inter/Lato for body text, Montserrat for CTAs
+- Dark mode by default with pure black backgrounds (#000000)
+- Custom color palette: Pure Black (#000000), Warm Gold (#D4AF37), Soft White/Gray for text
+- NO navy blue or burgundy/red colors - minimal, elegant palette
+- Typography: Playfair Display for headings, Inter for body text, Montserrat for CTAs
 - Tailwind custom theme with HSL color values for flexible theming
 
 **Visual Effects & Interactions**
