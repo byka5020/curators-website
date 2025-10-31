@@ -1,4 +1,4 @@
-import { Book, Video, Tool, FileText } from "lucide-react";
+import { Book, Video, Wrench, FileText } from "lucide-react";
 
 const resources = [
   {
@@ -14,7 +14,7 @@ const resources = [
     items: ["Social Media Editing", "Cinematic Storytelling", "Color Grading", "Audio Design"],
   },
   {
-    icon: Tool,
+    icon: Wrench,
     title: "Tools & Plugins",
     description: "Curated collection of essential software, plugins, and resources for editors.",
     items: ["Recommended Software", "Essential Plugins", "Asset Libraries", "Workflow Tools"],
