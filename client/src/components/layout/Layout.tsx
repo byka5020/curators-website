@@ -1,5 +1,4 @@
 import { Header } from "./Header";
-import { Footer } from "../sections/Footer";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -12,7 +11,6 @@ export function Layout({ children }: LayoutProps) {
       <main className="flex-1 pt-16">
         {children}
       </main>
-      <Footer />
     </div>
   );
 }
