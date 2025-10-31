@@ -125,21 +125,22 @@ export default function Resources() {
               {resourceCategories.map((category, index) => (
                 <div 
                   key={index}
-                  className="text-center p-8 space-y-4 hover-elevate transition-all duration-300"
+                  className="border border-primary/20 bg-black p-8 space-y-4 relative hover-elevate transition-all duration-300"
                   data-testid={`category-${index}`}
                 >
-                  <div className="flex justify-center mb-4">
-                    <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center">
-                      <category.icon className="w-8 h-8 text-primary" />
+                  <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
+                  <div className="flex items-center gap-4 ml-4">
+                    <div className="w-12 h-12 border border-primary/30 bg-primary/5 flex items-center justify-center flex-shrink-0">
+                      <category.icon className="w-6 h-6 text-primary" />
                     </div>
+                    <h3 className="text-base font-semibold text-foreground uppercase tracking-wide">
+                      {category.title}
+                    </h3>
                   </div>
-                  <h3 className="text-lg md:text-xl font-bold text-foreground">
-                    {category.title}
-                  </h3>
-                  <p className="text-base text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed ml-4">
                     {category.description}
                   </p>
-                  <div className="pt-4">
+                  <div className="pt-2 ml-4">
                     <Button
                       asChild
                       variant="outline"

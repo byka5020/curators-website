@@ -41,7 +41,7 @@ export default function Contact() {
         <div className="space-y-6 mb-16">
           <div className="bg-card/40 border border-border/40 rounded-md p-8">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 border border-primary/30 bg-primary/5 flex items-center justify-center flex-shrink-0">
                 <MessageCircle className="w-6 h-6 text-primary" />
               </div>
               <div className="flex-1">
@@ -65,7 +65,7 @@ export default function Contact() {
 
           <div className="bg-card/40 border border-border/40 rounded-md p-8">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 border border-primary/30 bg-primary/5 flex items-center justify-center flex-shrink-0">
                 <Mail className="w-6 h-6 text-primary" />
               </div>
               <div className="flex-1">
@@ -98,7 +98,7 @@ export default function Contact() {
               href={socialLinks.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
+              className="w-14 h-14 border border-primary/30 bg-primary/5 flex items-center justify-center text-primary hover-elevate active-elevate-2 transition-all duration-300"
               data-testid="link-social-discord"
             >
               <SiDiscord className="h-7 w-7" />
@@ -107,7 +107,7 @@ export default function Contact() {
               href={socialLinks.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
+              className="w-14 h-14 border border-primary/30 bg-primary/5 flex items-center justify-center text-primary hover-elevate active-elevate-2 transition-all duration-300"
               data-testid="link-social-facebook"
             >
               <SiFacebook className="h-7 w-7" />
@@ -116,7 +116,7 @@ export default function Contact() {
               href={socialLinks.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
+              className="w-14 h-14 border border-primary/30 bg-primary/5 flex items-center justify-center text-primary hover-elevate active-elevate-2 transition-all duration-300"
               data-testid="link-social-tiktok"
             >
               <SiTiktok className="h-7 w-7" />
@@ -125,7 +125,7 @@ export default function Contact() {
               href={socialLinks.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
+              className="w-14 h-14 border border-primary/30 bg-primary/5 flex items-center justify-center text-primary hover-elevate active-elevate-2 transition-all duration-300"
               data-testid="link-social-instagram"
             >
               <SiInstagram className="h-7 w-7" />

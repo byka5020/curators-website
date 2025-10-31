@@ -142,8 +142,9 @@ export default function Editors() {
                         <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
                           {editor.name}
                         </h3>
-                        <div className="inline-block px-3 py-1 rounded-full bg-primary/20 border border-primary/40">
-                          <span className="text-sm font-semibold text-primary">{editor.level}</span>
+                        <div className="inline-block px-4 py-1 border border-primary/30 bg-primary/5 relative">
+                          <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
+                          <span className="text-xs font-medium text-primary uppercase tracking-wide ml-2">{editor.level}</span>
                         </div>
                       </div>
                       

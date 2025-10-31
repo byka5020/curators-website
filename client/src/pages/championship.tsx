@@ -136,20 +136,21 @@ export default function Championship() {
               {rounds.map((round) => (
                 <div 
                   key={round.number}
-                  className="text-center space-y-4"
+                  className="border border-primary/20 bg-black p-6 relative"
                   data-testid={`round-${round.number}`}
                 >
-                  <div className="flex justify-center">
-                    <div className="w-12 h-12 rounded-full bg-primary/20 border-2 border-primary/40 flex items-center justify-center">
-                      <span className="text-primary font-bold text-lg">{round.number}</span>
+                  <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <span className="text-primary/60 text-sm font-light">{round.number}</span>
+                      <h3 className="text-base font-semibold text-foreground uppercase tracking-wide">
+                        {round.name}
+                      </h3>
                     </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {round.description}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-bold text-foreground">
-                    Round {round.number} — {round.name}
-                  </h3>
-                  <p className="text-base text-muted-foreground leading-relaxed">
-                    {round.description}
-                  </p>
                 </div>
               ))}
             </div>

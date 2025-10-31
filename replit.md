@@ -31,9 +31,12 @@ Preferred communication style: Simple, everyday language.
 - Darkened hero overlays (90-95% opacity) for better text contrast
 - Custom color palette: Pure Black (#000000), Warm Gold (#D4AF37), Soft White/Gray for text
 - NO navy blue or burgundy/red colors - minimal, elegant palette
-- Typography: Playfair Display for headings, Inter for body text, Montserrat for CTAs
+- **Typography**: Playfair Display for headings, Libre Franklin for body text (sharp, structured aesthetic)
 - Reduced title sizes for cleaner presentation (text-8xl instead of text-9xl)
 - Tailwind custom theme with HSL color values for flexible theming
+- **Structured Design**: NO circular elements - all UI components use rectangular bordered boxes with golden accent lines
+- **Golden Accents**: Top/left golden accent bars (`bg-primary/40`) on cards and sections for visual hierarchy
+- **Border System**: Consistent border usage (`border-primary/20` or `border-primary/30`) with structured layouts
 
 **Visual Effects & Interactions**
 - Scroll-triggered content reveal using React hooks (stats appear after 300px scroll)
@@ -148,7 +151,21 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (October 31, 2025)
 
-**Text Size Optimization (Latest)**
+**Structured Design System Overhaul (Latest)**
+- **Font Change**: Replaced Inter with Libre Franklin for body text (sharper, less-round aesthetic)
+- **Removed ALL Circular Elements**: Replaced rounded-full badges, pills, and icons with rectangular bordered boxes
+- **Implemented Golden Accent System**:
+  - Stats boxes: Top golden accent line (`w-full h-0.5 bg-primary/40`)
+  - Level/feature cards: Left golden accent bar (`w-0.5 bg-primary/40`)
+  - Bordered boxes throughout: `border-primary/20` or `border-primary/30`
+- **Stats Sections**: 3-column grid with bordered boxes, golden top accents, Playfair Display numbers
+- **Levels Display**: Rectangular cards with left accent bars, number + name layout
+- **Features/Resources**: Bordered boxes with square icon containers (NOT circular)
+- **Contact/Social**: Square social icon buttons with hover-elevate effects
+- **Championship Rounds**: Bordered boxes with top accent lines, number + name format
+- All pages now follow consistent structured design: Home, Community, About, Championship, Editors, Resources, Contact
+
+**Text Size Optimization**
 - Reduced ALL text sizes by ~20-25% across entire site for cleaner minimalist aesthetic
 - Hero titles: `text-4xl...lg:text-7xl` → `text-3xl...lg:text-6xl`
 - Section headings: `text-3xl md:text-4xl` → `text-2xl md:text-3xl`
@@ -174,6 +191,8 @@ Preferred communication style: Simple, everyday language.
 - Reveal detailed information progressively through scrolling
 - Maximize empty space and visual breathing room
 - Minimize text and information density for gallery-like aesthetic
+- **Structured over Circular**: Rectangular boxes with borders create professional, gallery-like aesthetic
+- **Golden Lines as Hierarchy**: Accent bars (top/left) guide the eye and create visual structure
 - **Less is more**: Smaller text creates more refined, elegant presentation
 
 ### Design Guidelines Reference
