@@ -132,27 +132,27 @@ export default function About() {
             </p>
           </div>
 
-          {/* Community Stats - 2 Column Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-12">
-            <div className="space-y-4">
-              <div className="flex items-baseline gap-3">
-                <span className="text-4xl font-bold text-primary">{siteStats.community.activeEditors}+</span>
-                <span className="text-muted-foreground">active editors</span>
-              </div>
-              <div className="flex items-baseline gap-3">
-                <span className="text-4xl font-bold text-primary">{siteStats.community.totalMembers}+</span>
-                <span className="text-muted-foreground">Discord members</span>
-              </div>
+          {/* Community Stats - Structured Boxes with Golden Accents */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-12">
+            <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+              <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.activeEditors}+</div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">active editors</div>
             </div>
-            <div className="space-y-4">
-              <div className="flex items-baseline gap-3">
-                <span className="text-4xl font-bold text-primary">{siteStats.championship.currentEdition}</span>
-                <span className="text-muted-foreground">events organized</span>
-              </div>
-              <div className="flex items-baseline gap-3">
-                <span className="text-4xl font-bold text-primary">50M+</span>
-                <span className="text-muted-foreground">total reach</span>
-              </div>
+            <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+              <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.totalMembers}+</div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">Discord members</div>
+            </div>
+            <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+              <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.championship.currentEdition}</div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">events organized</div>
+            </div>
+            <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+              <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>50M+</div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">total reach</div>
             </div>
           </div>
 
