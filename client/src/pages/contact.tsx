@@ -39,7 +39,7 @@ export default function Contact() {
 
         {/* Contact Methods */}
         <div className="space-y-6 mb-16">
-          <div className="bg-card/40 border border-border/40 rounded-md p-8">
+          <div className="bg-card/40 border border-border/40 p-8">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 border border-primary/30 bg-primary/5 flex items-center justify-center flex-shrink-0">
                 <MessageCircle className="w-6 h-6 text-primary" />
@@ -63,7 +63,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="bg-card/40 border border-border/40 rounded-md p-8">
+          <div className="bg-card/40 border border-border/40 p-8">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 border border-primary/30 bg-primary/5 flex items-center justify-center flex-shrink-0">
                 <Mail className="w-6 h-6 text-primary" />
@@ -86,7 +86,7 @@ export default function Contact() {
         </div>
 
         {/* Social Media */}
-        <div className="text-center bg-card/40 border border-border/40 rounded-md p-12">
+        <div className="text-center bg-card/40 border border-border/40 p-12">
           <h2 className="text-3xl font-bold text-foreground mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
             Follow Us
           </h2>

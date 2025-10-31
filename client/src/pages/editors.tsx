@@ -125,7 +125,7 @@ export default function Editors() {
                 >
                   {/* Image Placeholder */}
                   <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
-                    <div className="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 rounded-md border border-primary/30 flex items-center justify-center">
+                    <div className="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center">
                       <div className="text-center p-8">
                         <div className="text-6xl mb-4">🎬</div>
                         <p className="text-muted-foreground text-sm">
