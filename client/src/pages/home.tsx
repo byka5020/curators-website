@@ -19,9 +19,9 @@ export default function Home() {
 
   return (
     <>
-      <div className="min-h-screen -mt-16">
+      <div className="-mt-16">
       {/* Hero Section with Darkened Black Filter - Full Screen */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 pt-20 pb-20">
+      <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20">
         {/* Background Image */}
         <div 
           className="absolute inset-0"
