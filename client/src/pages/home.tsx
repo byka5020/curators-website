@@ -28,7 +28,7 @@ export default function Home() {
           style={{
             backgroundImage: `url(${galleryHero})`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            backgroundPosition: 'center top',
             backgroundRepeat: 'no-repeat',
           }}
         />

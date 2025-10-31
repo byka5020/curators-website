@@ -1,7 +1,6 @@
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
@@ -9,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
 import { menuItems, socialLinks } from "@/data/siteStats";
 import { ExternalLink } from "lucide-react";
-import { SiDiscord, SiFacebook, SiTiktok, SiInstagram } from "react-icons/si";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -25,29 +23,27 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent side="right" className="w-80 overflow-y-auto">
-        <SheetHeader>
-          <SheetTitle className="text-2xl text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+      <SheetContent side="right" className="w-64">
+        <SheetHeader className="mb-8">
+          <SheetTitle className="text-3xl text-primary text-center" style={{ fontFamily: 'Playfair Display, serif' }}>
             CURATORS
           </SheetTitle>
-          <SheetDescription>
-            Navigate through our creative community
-          </SheetDescription>
         </SheetHeader>
 
-        <div className="mt-8 space-y-6">
-          {/* Navigation Menu */}
-          <nav className="space-y-2">
+        <div className="space-y-8">
+          {/* Navigation Menu - Compact & Artistic */}
+          <nav className="space-y-1">
             {menuItems.map((item) => (
               <Link 
                 key={item.path} 
                 href={item.path}
                 onClick={handleNavClick}
-                className={`block px-4 py-3 rounded-md text-base font-medium transition-all duration-200 hover-elevate ${
+                className={`block px-3 py-2 text-lg transition-colors duration-200 ${
                   location === item.path
-                    ? "bg-primary/10 text-primary border-l-4 border-primary"
-                    : "text-foreground/80 hover:bg-accent/50"
+                    ? "text-primary"
+                    : "text-foreground/70 hover:text-primary"
                 }`}
+                style={{ fontFamily: 'Playfair Display, serif' }}
                 data-testid={`nav-link-${item.label.toLowerCase()}`}
               >
                 {item.label}
@@ -56,11 +52,11 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </nav>
 
           {/* Join Community CTA */}
-          <div className="pt-6 border-t border-border/40">
+          <div className="pt-4">
             <Button
               asChild
               className="w-full"
-              size="lg"
+              size="default"
               data-testid="button-nav-join"
             >
               <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer" onClick={handleNavClick}>
@@ -68,49 +64,6 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                 <ExternalLink className="ml-2 h-4 w-4" />
               </a>
             </Button>
-          </div>
-
-          {/* Social Links */}
-          <div className="pt-4">
-            <p className="text-sm text-muted-foreground mb-3">Follow Us</p>
-            <div className="flex gap-4">
-              <a
-                href={socialLinks.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="link-social-discord"
-              >
-                <SiDiscord className="h-6 w-6" />
-              </a>
-              <a
-                href={socialLinks.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="link-social-facebook"
-              >
-                <SiFacebook className="h-6 w-6" />
-              </a>
-              <a
-                href={socialLinks.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="link-social-tiktok"
-              >
-                <SiTiktok className="h-6 w-6" />
-              </a>
-              <a
-                href={socialLinks.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="link-social-instagram"
-              >
-                <SiInstagram className="h-6 w-6" />
-              </a>
-            </div>
           </div>
         </div>
       </SheetContent>
