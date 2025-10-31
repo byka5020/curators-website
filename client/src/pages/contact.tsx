@@ -5,6 +5,7 @@ import { socialLinks } from "@/data/siteStats";
 import galleryHero from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { ScrollIndicator } from "@/components/ScrollIndicator";
 
 export default function Contact() {
   return (
@@ -45,6 +46,9 @@ export default function Contact() {
             Let's connect
           </motion.p>
         </div>
+        
+        {/* Scroll Indicator */}
+        <ScrollIndicator />
       </section>
 
       {/* Content Section */}

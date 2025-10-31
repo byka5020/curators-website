@@ -5,6 +5,7 @@ import { featuredEditors } from "@/data/featuredEditors";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { ScrollIndicator } from "@/components/ScrollIndicator";
 import editorsBg from "@assets/0d2a088ef9ae1e3d041598be25e5566f~2_1761912078689.jpg";
 
 export default function Editors() {
@@ -72,6 +73,9 @@ export default function Editors() {
           </motion.p>
         </div>
         )}
+        
+        {/* Scroll Indicator */}
+        <ScrollIndicator />
       </section>
 
       {/* Content Section - Black Background */}

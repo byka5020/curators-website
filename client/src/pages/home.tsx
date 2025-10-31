@@ -5,6 +5,7 @@ import { socialLinks, siteStats } from "@/data/siteStats";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { ScrollIndicator } from "@/components/ScrollIndicator";
 import galleryHero from "@assets/e27d6ea8b5bd8f646777eb4d534e62d8_1761899036239.jpg";
 
 export default function Home() {
@@ -73,6 +74,9 @@ export default function Home() {
           </motion.p>
         </div>
         )}
+        
+        {/* Scroll Indicator */}
+        <ScrollIndicator />
       </section>
 
       {/* Main Content - Black Background */}

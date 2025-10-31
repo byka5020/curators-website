@@ -4,6 +4,7 @@ import { socialLinks } from "@/data/siteStats";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { ScrollIndicator } from "@/components/ScrollIndicator";
 import championshipBg from "@assets/e6ab8ee37b91ddf03c17421d5f23182f_1761911502960.jpg";
 
 const rounds = [
@@ -89,6 +90,9 @@ export default function Championship() {
           </motion.p>
         </div>
         )}
+        
+        {/* Scroll Indicator */}
+        <ScrollIndicator />
       </section>
 
       {/* Content Section - Black Background */}

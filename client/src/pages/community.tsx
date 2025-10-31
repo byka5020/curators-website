@@ -4,6 +4,7 @@ import { siteStats, socialLinks } from "@/data/siteStats";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { ScrollIndicator } from "@/components/ScrollIndicator";
 import communityBg from "@assets/7e6e6a6655a8f7296de6ce8a8b74f3c1_1761910884910.jpg";
 
 const editorLevels = [
@@ -102,6 +103,9 @@ export default function Community() {
           </motion.p>
         </div>
         )}
+        
+        {/* Scroll Indicator */}
+        <ScrollIndicator />
       </section>
 
       {/* Content Section - Black Background */}

@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import resourcesBg from "@assets/8bb605414a528f2e917b82f96e81177f_1761912526279.jpg";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { ScrollIndicator } from "@/components/ScrollIndicator";
 
 const resourceCategories = [
   {
@@ -102,6 +103,9 @@ export default function Resources() {
           </motion.p>
         </div>
         )}
+        
+        {/* Scroll Indicator */}
+        <ScrollIndicator />
       </section>
 
       {/* Content Section - Black Background */}

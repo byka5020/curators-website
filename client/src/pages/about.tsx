@@ -4,6 +4,7 @@ import { siteStats, socialLinks } from "@/data/siteStats";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { ScrollIndicator } from "@/components/ScrollIndicator";
 import aboutBg from "@assets/080b08993f3906a2be20cb0ca839adea_1761910033154.jpg";
 
 export default function About() {
@@ -71,6 +72,9 @@ export default function About() {
           </motion.p>
         </div>
         )}
+        
+        {/* Scroll Indicator */}
+        <ScrollIndicator />
       </section>
 
       {/* About Body Section - Black Background */}
