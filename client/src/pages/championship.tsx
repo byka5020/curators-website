@@ -270,8 +270,7 @@ export default function Championship() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button
                 asChild
-                size="lg"
-                className="text-base px-10 py-6"
+                className="text-base px-6 py-3"
                 data-testid="button-register"
               >
                 <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
@@ -282,9 +281,8 @@ export default function Championship() {
               
               <Button
                 asChild
-                size="lg"
                 variant="outline"
-                className="text-base px-10 py-6 bg-background/20 backdrop-blur-sm border-primary/40 hover:border-primary/60"
+                className="text-base px-6 py-3 bg-background/20 backdrop-blur-sm border-primary/40 hover:border-primary/60"
                 data-testid="button-partner"
               >
                 <a href="/contact">
