@@ -21,7 +21,7 @@ export default function Home() {
     <>
       <div className="-mt-16">
       {/* Hero Section with Darkened Black Filter - Full Screen */}
-      <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20">
+      <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
         {/* Background Image */}
         <div 
           className="absolute inset-0"
@@ -42,6 +42,7 @@ export default function Home() {
         {/* Golden radial glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
         
+        {!showStats && (
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title - Smaller */}
           <h1 
@@ -61,6 +62,7 @@ export default function Home() {
             Edit mind, not video.
           </p>
         </div>
+        )}
       </section>
 
       {/* Stats Section - Appears on Scroll */}
