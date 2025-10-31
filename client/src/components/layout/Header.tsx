@@ -9,24 +9,17 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          {/* Brand */}
-          <Link href="/">
-            <span className="text-2xl font-bold text-primary hover-elevate transition-all duration-300 cursor-pointer" style={{ fontFamily: 'Playfair Display, serif' }} data-testid="link-brand">
-              CURATORS
-            </span>
-          </Link>
-
-          {/* Hamburger Menu Button */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-end">
+          {/* Hamburger Menu Button - Only element in header */}
           <Button
             size="icon"
             variant="ghost"
             onClick={() => setIsMenuOpen(true)}
-            className="text-foreground"
+            className="bg-black/40 backdrop-blur-sm hover:bg-black/60"
             data-testid="button-menu-toggle"
           >
-            <Menu className="h-6 w-6" />
+            <Menu className="h-6 w-6 text-primary" />
           </Button>
         </div>
       </header>
