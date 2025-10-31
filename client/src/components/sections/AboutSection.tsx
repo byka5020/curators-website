@@ -1,5 +1,4 @@
 import { BookOpen } from "lucide-react";
-import galleryAbout from "@assets/ac23f5388e98da6184aa94e256622125_1761566269222.jpg";
 
 interface AboutSectionProps {
   sectionRef: (el: HTMLElement | null) => void;
@@ -12,16 +11,8 @@ export function AboutSection({ sectionRef }: AboutSectionProps) {
       className="py-20 md:py-32 px-4 relative section-fade z-10"
       ref={sectionRef}
     >
-      {/* Gallery Background */}
-      <div 
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: `url(${galleryAbout})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/90 to-background/95" />
+      {/* Clean gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/98 to-background" />
       
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/10 border-2 border-primary/30 mb-8">
@@ -29,8 +20,7 @@ export function AboutSection({ sectionRef }: AboutSectionProps) {
         </div>
 
         <h2 
-          className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-8"
-          style={{ fontFamily: 'Playfair Display, serif' }}
+          className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-8"
           data-testid="text-about-title"
         >
           Our Mission
@@ -49,8 +39,7 @@ export function AboutSection({ sectionRef }: AboutSectionProps) {
           </p>
 
           <blockquote 
-            className="border-l-4 border-primary/40 pl-6 my-10 text-2xl md:text-3xl font-serif italic text-muted-foreground"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            className="border-l-4 border-primary/40 pl-6 my-10 text-2xl md:text-3xl italic text-muted-foreground"
             data-testid="text-about-quote"
           >
             "Edit mind, not video."

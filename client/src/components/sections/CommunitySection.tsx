@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Users, BookOpen, Handshake, TrendingUp, ExternalLink } from "lucide-react";
-import galleryCommunity from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
 
 interface CommunitySectionProps {
   sectionRef: (el: HTMLElement | null) => void;
@@ -40,22 +39,13 @@ export function CommunitySection({ sectionRef }: CommunitySectionProps) {
       className="py-20 md:py-32 px-4 relative section-fade z-10"
       ref={sectionRef}
     >
-      {/* Gallery Background */}
-      <div 
-        className="absolute inset-0 opacity-15"
-        style={{
-          backgroundImage: `url(${galleryCommunity})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/88 to-background/95" />
+      {/* Clean gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/98 to-background" />
       
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16 md:mb-24">
           <h2 
-            className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6"
             data-testid="text-community-title"
           >
             Join the Movement
@@ -90,18 +80,16 @@ export function CommunitySection({ sectionRef }: CommunitySectionProps) {
           ))}
         </div>
 
-        {/* CTA */}
+        {/* CTA - Normal size button */}
         <div className="text-center">
           <Button
             asChild
-            size="lg"
-            className="text-base md:text-lg px-12 py-7 font-bold tracking-wider shadow-xl hover:shadow-primary/50 transition-all duration-300"
-            style={{ fontFamily: 'Montserrat, sans-serif' }}
+            size="default"
             data-testid="button-community-join"
           >
             <a href="https://discord.gg/QxjkvAq8NE" target="_blank" rel="noopener noreferrer">
               JOIN OUR DISCORD
-              <ExternalLink className="ml-2 h-5 w-5" />
+              <ExternalLink className="ml-2 h-4 w-4" />
             </a>
           </Button>
           <p className="mt-6 text-sm md:text-base text-muted-foreground" data-testid="text-community-cta">
