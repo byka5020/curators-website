@@ -1,0 +1,125 @@
+import { Button } from "@/components/ui/button";
+import { Mail, MessageCircle, ExternalLink } from "lucide-react";
+import { SiDiscord, SiFacebook, SiTiktok, SiInstagram } from "react-icons/si";
+import { socialLinks } from "@/data/siteStats";
+
+export default function Contact() {
+  return (
+    <div className="min-h-screen py-20 px-4">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 border-2 border-primary/30 mb-6">
+            <MessageCircle className="w-10 h-10 text-primary" />
+          </div>
+          <h1 
+            className="text-5xl md:text-6xl font-bold text-foreground mb-6"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="text-contact-title"
+          >
+            Get in Touch
+          </h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Have questions? Want to collaborate? We'd love to hear from you.
+          </p>
+        </div>
+
+        {/* Contact Methods */}
+        <div className="space-y-6 mb-16">
+          <div className="bg-card/40 border border-border/40 rounded-md p-8">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center flex-shrink-0">
+                <MessageCircle className="w-6 h-6 text-primary" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-2xl font-bold text-foreground mb-2">Discord Community</h3>
+                <p className="text-muted-foreground mb-4">
+                  The fastest way to reach us is through our Discord server. Join our community and chat with us directly.
+                </p>
+                <Button
+                  asChild
+                  size="lg"
+                  data-testid="button-discord"
+                >
+                  <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+                    JOIN DISCORD
+                    <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-card/40 border border-border/40 rounded-md p-8">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center flex-shrink-0">
+                <Mail className="w-6 h-6 text-primary" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-2xl font-bold text-foreground mb-2">Email</h3>
+                <p className="text-muted-foreground mb-2">
+                  For business inquiries, partnerships, or other formal communications:
+                </p>
+                <a 
+                  href="mailto:contact@curators.mn" 
+                  className="text-primary hover:text-primary/80 transition-colors text-lg"
+                  data-testid="link-email"
+                >
+                  contact@curators.mn
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Social Media */}
+        <div className="text-center bg-card/40 border border-border/40 rounded-md p-12">
+          <h2 className="text-3xl font-bold text-foreground mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+            Follow Us
+          </h2>
+          <p className="text-muted-foreground mb-8">
+            Stay updated with our latest content, events, and community highlights
+          </p>
+          <div className="flex justify-center gap-6">
+            <a
+              href={socialLinks.discord}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
+              data-testid="link-social-discord"
+            >
+              <SiDiscord className="h-7 w-7" />
+            </a>
+            <a
+              href={socialLinks.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
+              data-testid="link-social-facebook"
+            >
+              <SiFacebook className="h-7 w-7" />
+            </a>
+            <a
+              href={socialLinks.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
+              data-testid="link-social-tiktok"
+            >
+              <SiTiktok className="h-7 w-7" />
+            </a>
+            <a
+              href={socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
+              data-testid="link-social-instagram"
+            >
+              <SiInstagram className="h-7 w-7" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

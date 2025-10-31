@@ -1,4 +1,7 @@
+import { Button } from "@/components/ui/button";
+import { ExternalLink } from "lucide-react";
 import { SiDiscord, SiFacebook, SiTiktok, SiInstagram } from "react-icons/si";
+import { socialLinks } from "@/data/siteStats";
 
 export function Footer() {
   return (
@@ -9,7 +12,7 @@ export function Footer() {
         {/* Brand */}
         <div className="text-center mb-8">
           <h3 
-            className="font-serif text-3xl md:text-4xl font-bold text-primary mb-2"
+            className="text-3xl md:text-4xl font-bold text-primary mb-2"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-footer-brand"
           >
@@ -20,10 +23,24 @@ export function Footer() {
           </p>
         </div>
 
+        {/* Join Community CTA */}
+        <div className="flex justify-center mb-8">
+          <Button
+            asChild
+            size="lg"
+            data-testid="button-footer-join"
+          >
+            <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+              JOIN COMMUNITY
+              <ExternalLink className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+        </div>
+
         {/* Social Links */}
         <div className="flex items-center justify-center gap-6 mb-8">
           <a
-            href="https://discord.gg/QxjkvAq8NE"
+            href={socialLinks.discord}
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 rounded-full bg-card border border-border/40 flex items-center justify-center hover-elevate active-elevate-2 transition-all duration-300"
@@ -33,7 +50,7 @@ export function Footer() {
             <SiDiscord className="h-5 w-5 text-primary" />
           </a>
           <a
-            href="https://facebook.com/curators"
+            href={socialLinks.facebook}
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 rounded-full bg-card border border-border/40 flex items-center justify-center hover-elevate active-elevate-2 transition-all duration-300"
@@ -43,7 +60,7 @@ export function Footer() {
             <SiFacebook className="h-5 w-5 text-primary" />
           </a>
           <a
-            href="https://tiktok.com/@curators"
+            href={socialLinks.tiktok}
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 rounded-full bg-card border border-border/40 flex items-center justify-center hover-elevate active-elevate-2 transition-all duration-300"
@@ -53,7 +70,7 @@ export function Footer() {
             <SiTiktok className="h-5 w-5 text-primary" />
           </a>
           <a
-            href="https://instagram.com/curators"
+            href={socialLinks.instagram}
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 rounded-full bg-card border border-border/40 flex items-center justify-center hover-elevate active-elevate-2 transition-all duration-300"
