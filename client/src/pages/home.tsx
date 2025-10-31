@@ -5,12 +5,12 @@ import { useState, useEffect } from "react";
 import galleryHero from "@assets/e27d6ea8b5bd8f646777eb4d534e62d8_1761899036239.jpg";
 
 export default function Home() {
-  const [showStats, setShowStats] = useState(false);
+  const [hideHeroText, setHideHeroText] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
-      setShowStats(scrollPosition > 300);
+      setHideHeroText(scrollPosition > 200);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -42,7 +42,7 @@ export default function Home() {
         {/* Golden radial glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
         
-        {!showStats && (
+        {!hideHeroText && (
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title - Smaller */}
           <h1 
@@ -65,9 +65,8 @@ export default function Home() {
         )}
       </section>
 
-      {/* Stats Section - Appears on Scroll */}
-      {showStats && (
-      <section className="py-20 px-4 bg-black animate-in fade-in slide-in-from-bottom-4 duration-700">
+      {/* Stats Section - Always present for scrolling */}
+      <section className="py-20 px-4 bg-black">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold text-center text-primary mb-16" style={{ fontFamily: 'Playfair Display, serif' }}>
             Our Community
@@ -107,7 +106,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      )}
       </div>
     </>
   );
