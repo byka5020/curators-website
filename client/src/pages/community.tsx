@@ -80,7 +80,7 @@ export default function Community() {
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-community-title"
           >
-            THE COMMUNITY
+            COMMUNITY
           </h1>
 
           {/* Subtitle */}
