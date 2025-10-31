@@ -1,137 +1,234 @@
 import { Button } from "@/components/ui/button";
-import { Star, Award, Sparkles, Users, ExternalLink } from "lucide-react";
+import { ExternalLink, UserPlus } from "lucide-react";
 import { siteStats, socialLinks } from "@/data/siteStats";
-import galleryHero from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
+import { featuredEditors } from "@/data/featuredEditors";
+import { useState, useEffect } from "react";
+import editorsBg from "@assets/0d2a088ef9ae1e3d041598be25e5566f~2_1761912078689.jpg";
 
 export default function Editors() {
+  const [hideHeroText, setHideHeroText] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      setHideHeroText(scrollPosition > 200);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <div className="min-h-screen -mt-16">
-      {/* Hero Section with Background Photo */}
-      <section className="relative h-[60vh] flex items-center justify-center px-4">
+      {/* Hero Section - Full Screen with Dramatic Statue Background */}
+      <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
+        {/* Background Image */}
         <div 
           className="absolute inset-0"
           style={{
-            backgroundImage: `url(${galleryHero})`,
+            backgroundImage: `url(${editorsBg})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/92 to-black" />
         
-        <div className="relative z-10 text-center max-w-4xl mx-auto">
+        {/* Black Filter Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/75 to-black/80" />
+        
+        {/* Bottom Fade to Black */}
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
+        
+        {/* Golden radial glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
+        
+        {!hideHeroText && (
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
+          {/* Main Title */}
           <h1 
-            className="text-5xl sm:text-6xl md:text-7xl font-bold text-primary mb-4"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none"
+            style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-editors-title"
           >
-            Featured Editors
+            EDITORS
           </h1>
-          <p className="text-lg sm:text-xl text-foreground/80 italic" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Masters of the craft
+
+          {/* Subtitle */}
+          <p 
+            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="text-editors-subtitle"
+          >
+            The artists behind the cut.
           </p>
         </div>
+        )}
       </section>
 
-      {/* Content Section */}
-      <div className="bg-black py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <div className="bg-card/40 border border-border/40 rounded-md p-6 text-center">
-            <Award className="w-10 h-10 text-primary mx-auto mb-3" />
-            <div className="text-3xl font-bold text-primary mb-1">{siteStats.engagement.featuredEditors}</div>
-            <div className="text-muted-foreground">Featured Editors</div>
-          </div>
-          <div className="bg-card/40 border border-border/40 rounded-md p-6 text-center">
-            <Sparkles className="w-10 h-10 text-primary mx-auto mb-3" />
-            <div className="text-3xl font-bold text-primary mb-1">{siteStats.community.projectsCompleted}+</div>
-            <div className="text-muted-foreground">Projects Created</div>
-          </div>
-          <div className="bg-card/40 border border-border/40 rounded-md p-6 text-center">
-            <Users className="w-10 h-10 text-primary mx-auto mb-3" />
-            <div className="text-3xl font-bold text-primary mb-1">{siteStats.engagement.mentorshipSessions}+</div>
-            <div className="text-muted-foreground">Mentorship Sessions</div>
-          </div>
-        </div>
-
-        {/* About Featured Editors */}
-        <div className="space-y-8 mb-16">
-          <div className="bg-card/40 border border-border/40 rounded-md p-8">
-            <h2 className="text-3xl font-bold text-foreground mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Become a Featured Editor
-            </h2>
-            <p className="text-lg text-foreground/80 leading-relaxed mb-4">
-              Our featured editors are community members who consistently demonstrate exceptional skill, creativity, 
-              and dedication to the craft. They inspire others, share knowledge, and push the boundaries of what's 
-              possible in video editing.
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              Featured editors get exclusive opportunities including mentorship roles, collaboration projects with 
-              brands, and prominent showcase of their work across our platforms.
+      {/* Content Section - Black Background */}
+      <section className="py-20 px-4 bg-black">
+        <div className="max-w-5xl mx-auto space-y-20">
+          
+          {/* Intro Paragraph */}
+          <div className="max-w-4xl mx-auto">
+            <p 
+              className="text-lg md:text-xl leading-relaxed text-foreground/85 text-center"
+              data-testid="text-intro"
+            >
+              In Curators, editors are not just technicians — they are storytellers, craftsmen, and digital artists.
+              Each frame they create carries rhythm, emotion, and meaning.
+              This page honors those who shape the unseen stories of our generation.
             </p>
           </div>
 
-          {/* How to Get Featured */}
+          {/* Overview Block - The Spirit of a Curator */}
           <div>
-            <h2 className="text-3xl font-bold text-foreground mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              How to Get Featured
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-spirit-heading"
+            >
+              The Spirit of a Curator
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-card/40 border border-border/40 rounded-md p-6">
-                <div className="text-2xl font-bold text-primary mb-2">01</div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Be Active</h3>
-                <p className="text-muted-foreground">
-                  Engage with the community, share your work, and provide helpful feedback to fellow editors.
-                </p>
+            <div className="max-w-4xl mx-auto">
+              <p className="text-lg leading-relaxed text-foreground/85 text-center">
+                Our editors redefine creativity in motion.
+                They work behind the screen, yet their impact reaches millions.
+                From short-form reels to cinematic storytelling, each editor builds art with precision, patience, and vision.
+              </p>
+            </div>
+          </div>
+
+          {/* Featured Editors Block */}
+          <div>
+            {/* Golden Divider */}
+            <div className="flex justify-center mb-12">
+              <div className="w-24 h-0.5 bg-primary/40" />
+            </div>
+
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-16"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-featured-heading"
+            >
+              Featured Editors
+            </h2>
+
+            <div className="space-y-20">
+              {featuredEditors.map((editor) => (
+                <div 
+                  key={editor.id}
+                  className={`grid grid-cols-1 md:grid-cols-2 gap-12 items-center ${
+                    editor.imagePosition === 'left' ? 'md:flex-row-reverse' : ''
+                  }`}
+                  data-testid={`editor-${editor.id}`}
+                >
+                  {/* Image Placeholder */}
+                  <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
+                    <div className="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 rounded-md border border-primary/30 flex items-center justify-center">
+                      <div className="text-center p-8">
+                        <div className="text-6xl mb-4">🎬</div>
+                        <p className="text-muted-foreground text-sm">
+                          {editor.name}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Text Content */}
+                  <div className={editor.imagePosition === 'left' ? 'md:order-2' : 'md:order-1'}>
+                    <div className="space-y-4">
+                      <div>
+                        <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+                          {editor.name}
+                        </h3>
+                        <div className="inline-block px-3 py-1 rounded-full bg-primary/20 border border-primary/40">
+                          <span className="text-sm font-semibold text-primary">{editor.level}</span>
+                        </div>
+                      </div>
+                      
+                      <blockquote 
+                        className="text-lg md:text-xl italic text-primary/90 border-l-2 border-primary/40 pl-4"
+                        style={{ fontFamily: 'Playfair Display, serif' }}
+                      >
+                        "{editor.quote}"
+                      </blockquote>
+                      
+                      <p className="text-base leading-relaxed text-foreground/85">
+                        {editor.bio}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Statistics Block */}
+          <div>
+            {/* Golden Divider */}
+            <div className="flex justify-center mb-12">
+              <div className="w-24 h-0.5 bg-primary/40" />
+            </div>
+
+            <div className="text-center space-y-6">
+              <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 text-lg md:text-xl font-semibold">
+                <span className="text-primary" data-testid="stat-active-editors">{siteStats.community.activeEditors}+ Active Editors</span>
+                <span className="text-muted-foreground">|</span>
+                <span className="text-primary" data-testid="stat-members">{siteStats.community.totalMembers}+ Members</span>
+                <span className="text-muted-foreground">|</span>
+                <span className="text-primary" data-testid="stat-reach">50M+ Total Social Reach</span>
               </div>
-              <div className="bg-card/40 border border-border/40 rounded-md p-6">
-                <div className="text-2xl font-bold text-primary mb-2">02</div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Participate</h3>
-                <p className="text-muted-foreground">
-                  Join challenges, competitions, and collaborative projects to showcase your unique style.
-                </p>
-              </div>
-              <div className="bg-card/40 border border-border/40 rounded-md p-6">
-                <div className="text-2xl font-bold text-primary mb-2">03</div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Innovate</h3>
-                <p className="text-muted-foreground">
-                  Push creative boundaries and develop a signature editing style that stands out.
-                </p>
-              </div>
-              <div className="bg-card/40 border border-border/40 rounded-md p-6">
-                <div className="text-2xl font-bold text-primary mb-2">04</div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Mentor</h3>
-                <p className="text-muted-foreground">
-                  Help others grow by sharing knowledge, tips, and constructive criticism.
-                </p>
-              </div>
+              <p className="text-base text-muted-foreground italic">
+                Every cut is part of a collective masterpiece — each editor, a curator of the digital age.
+              </p>
+            </div>
+          </div>
+
+          {/* Golden Divider */}
+          <div className="flex justify-center">
+            <div className="w-24 h-0.5 bg-primary/40" />
+          </div>
+
+          {/* CTA Block */}
+          <div className="text-center space-y-8">
+            <p 
+              className="text-xl md:text-2xl text-foreground/90 italic"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-cta"
+            >
+              Do you believe editing is more than just cutting clips? Join us. Become a curator.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button
+                asChild
+                size="lg"
+                className="text-base px-10 py-6"
+                data-testid="button-apply-editor"
+              >
+                <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+                  Apply as Editor
+                  <UserPlus className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+              
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="text-base px-10 py-6 bg-background/20 backdrop-blur-sm border-primary/40 hover:border-primary/60"
+                data-testid="button-join-discord"
+              >
+                <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+                  Join Discord
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
             </div>
           </div>
         </div>
-
-        {/* CTA */}
-        <div className="text-center bg-gradient-to-b from-primary/10 to-transparent border border-primary/30 rounded-md p-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Start Your Journey
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join our community today and begin your path to becoming a featured editor.
-          </p>
-          <Button
-            asChild
-            size="lg"
-            className="text-lg px-12 py-7"
-            data-testid="button-join-editors"
-          >
-            <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
-              JOIN COMMUNITY
-              <ExternalLink className="ml-2 h-5 w-5" />
-            </a>
-          </Button>
-        </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
