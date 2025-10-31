@@ -2,27 +2,28 @@
 
 export const siteStats = {
   community: {
-    totalMembers: 1200,
-    activeEditors: 450,
-    projectsCompleted: 3500,
+    totalMembers: 2700,
+    activeEditors: 850,
+    projectsCompleted: 5200,
     countriesRepresented: 15,
   },
   championship: {
-    totalParticipants: 250,
+    totalParticipants: 380,
     prizePool: "$5,000",
     categories: 4,
     currentEdition: 2,
+    nextEventMonth: "August-October",
   },
   engagement: {
-    monthlyCollaborations: 85,
-    workshopsHosted: 24,
-    mentorshipSessions: 120,
-    featuredEditors: 36,
+    monthlyCollaborations: 120,
+    workshopsHosted: 36,
+    mentorshipSessions: 180,
+    featuredEditors: 12,
   },
   growth: {
-    memberGrowthRate: "+45%",
-    projectGrowthRate: "+120%",
-    averageRating: 4.8,
+    memberGrowthRate: "+65%",
+    projectGrowthRate: "+140%",
+    averageRating: 4.9,
   },
 };
 

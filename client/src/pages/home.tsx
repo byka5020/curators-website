@@ -5,9 +5,9 @@ import galleryHero from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      {/* Hero Section with Darkened Black Filter */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 py-20">
+    <div className="min-h-screen -mt-16">
+      {/* Hero Section with Darkened Black Filter - Full Screen */}
+      <section className="relative min-h-screen flex items-center justify-center px-4 pt-20 pb-20">
         {/* Background Image */}
         <div 
           className="absolute inset-0"

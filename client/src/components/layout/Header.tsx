@@ -13,9 +13,9 @@ export function Header() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/* Brand */}
           <Link href="/">
-            <a className="text-2xl font-bold text-primary hover-elevate transition-all duration-300" style={{ fontFamily: 'Playfair Display, serif' }} data-testid="link-brand">
+            <span className="text-2xl font-bold text-primary hover-elevate transition-all duration-300 cursor-pointer" style={{ fontFamily: 'Playfair Display, serif' }} data-testid="link-brand">
               CURATORS
-            </a>
+            </span>
           </Link>
 
           {/* Hamburger Menu Button */}
