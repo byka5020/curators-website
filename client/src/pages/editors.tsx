@@ -24,10 +24,11 @@ export default function Editors() {
       <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
         {/* Background Image */}
         <div 
-          className="absolute inset-0 bg-center md:bg-[0%_20%]"
+          className="absolute inset-0"
           style={{
             backgroundImage: `url(${editorsBg})`,
-            backgroundSize: '130%',
+            backgroundSize: '130%', // Zoom: change this (100%=normal, 130%=more zoom)
+            backgroundPosition: '0% 20%', // Position: left% top% (adjust numbers)
             backgroundRepeat: 'no-repeat',
           }}
         />

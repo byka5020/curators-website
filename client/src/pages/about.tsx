@@ -26,8 +26,8 @@ export default function About() {
           className="absolute inset-0"
           style={{
             backgroundImage: `url(${aboutBg})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            backgroundSize: '115%', // Zoom: change this (100%=normal, 120%=more zoom)
+            backgroundPosition: '50% 50%', // Position: left% top% (50% 50%=center)
             backgroundRepeat: 'no-repeat',
           }}
         />
