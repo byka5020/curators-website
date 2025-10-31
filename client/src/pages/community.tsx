@@ -134,19 +134,20 @@ export default function Community() {
               </div>
 
               {/* Right Column - Levels List */}
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {editorLevels.map((level) => (
                   <div 
                     key={level.number}
-                    className="flex gap-4"
+                    className="border border-primary/20 bg-black p-4 relative"
                     data-testid={`level-${level.number}`}
                   >
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
-                      <span className="text-primary font-bold text-sm">{level.number}</span>
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-foreground mb-1">{level.name}</h3>
-                      <p className="text-sm text-muted-foreground">{level.description}</p>
+                    <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
+                    <div className="ml-4">
+                      <div className="flex items-baseline gap-3 mb-2">
+                        <span className="text-primary/60 text-xs font-light">{level.number}</span>
+                        <h3 className="text-base font-semibold text-foreground uppercase tracking-wide">{level.name}</h3>
+                      </div>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{level.description}</p>
                     </div>
                   </div>
                 ))}
@@ -176,39 +177,52 @@ export default function Community() {
             </p>
 
             {/* 4-Block Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {features.map((feature, index) => (
                 <div 
                   key={index}
-                  className="text-center p-8"
+                  className="border border-primary/20 bg-black p-6 relative"
                   data-testid={`feature-${index}`}
                 >
-                  <div className="flex justify-center mb-4">
-                    <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center">
-                      <feature.icon className="w-8 h-8 text-primary" />
+                  <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
+                  <div className="ml-4 flex items-start gap-4">
+                    <div className="flex-shrink-0 w-12 h-12 border border-primary/30 bg-primary/5 flex items-center justify-center">
+                      <feature.icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-base font-semibold text-foreground mb-2 uppercase tracking-wide">
+                        {feature.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {feature.description}
+                      </p>
                     </div>
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3">
-                    {feature.title}
-                  </h3>
-                  <p className="text-base text-muted-foreground leading-relaxed">
-                    {feature.description}
-                  </p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Statistics Block */}
-          <div className="text-center space-y-6">
-            <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 text-base md:text-lg font-semibold">
-              <span className="text-primary" data-testid="stat-editors">{siteStats.community.activeEditors}+ active editors</span>
-              <span className="text-muted-foreground">|</span>
-              <span className="text-primary" data-testid="stat-members">{siteStats.community.totalMembers}+ Discord members</span>
-              <span className="text-muted-foreground">|</span>
-              <span className="text-primary" data-testid="stat-reach">50M+ total reach</span>
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-editors">
+                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.activeEditors}+</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">active editors</div>
+              </div>
+              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-members">
+                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.totalMembers}+</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">Discord members</div>
+              </div>
+              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-reach">
+                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>50M+</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">total reach</div>
+              </div>
             </div>
-            <p className="text-base text-muted-foreground italic">
+            <p className="text-base text-center text-muted-foreground italic max-w-2xl mx-auto">
               A digital nation of editors — connected through Discord, bonded through creation.
             </p>
           </div>

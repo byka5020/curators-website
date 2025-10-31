@@ -76,7 +76,7 @@
   --chart-4: 38 90% 65%;
   --chart-5: 44 88% 70%;
 
-  --font-sans: Inter, Open Sans, sans-serif;
+  --font-sans: "Libre Franklin", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: Playfair Display, Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */

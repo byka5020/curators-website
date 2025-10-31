@@ -75,18 +75,21 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-bold text-center text-primary mb-16" style={{ fontFamily: 'Playfair Display, serif' }}>
               Our Community
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-12">
-              <div className="text-center" data-testid="stat-editors">
-                <div className="text-2xl md:text-3xl font-bold text-primary mb-2">{siteStats.community.activeEditors}+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">active editors</div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
+              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-editors">
+                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.activeEditors}+</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">active editors</div>
               </div>
-              <div className="text-center" data-testid="stat-members">
-                <div className="text-2xl md:text-3xl font-bold text-primary mb-2">{siteStats.community.totalMembers}+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Discord members</div>
+              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-members">
+                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.totalMembers}+</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">Discord members</div>
               </div>
-              <div className="text-center" data-testid="stat-reach">
-                <div className="text-2xl md:text-3xl font-bold text-primary mb-2">50M+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">total reach</div>
+              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-reach">
+                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>50M+</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">total reach</div>
               </div>
             </div>
           </div>
@@ -118,13 +121,21 @@ export default function Home() {
             <h2 className="text-2xl md:text-3xl font-bold text-center text-primary mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
               Five Levels of Growth
             </h2>
-            <p className="text-base text-center text-foreground/85 mb-8 max-w-3xl mx-auto">
+            <p className="text-base text-center text-foreground/85 mb-12 max-w-3xl mx-auto">
               Our structure defines growth. Every level represents a deeper understanding of visual storytelling — from first edit to artistic mastery.
             </p>
-            <div className="flex justify-center gap-4 flex-wrap max-w-3xl mx-auto mb-8">
-              {["Overlayer", "Editor", "Curator", "Composer", "Designer"].map((level, i) => (
-                <div key={i} className="px-4 py-2 rounded-full bg-primary/10 border border-primary/30">
-                  <span className="text-sm font-semibold text-primary">{level}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
+              {[
+                { num: "1", name: "Overlayer" },
+                { num: "2", name: "Editor" },
+                { num: "3", name: "Curator" },
+                { num: "4", name: "Composer" },
+                { num: "5", name: "Designer" }
+              ].map((level) => (
+                <div key={level.num} className="border border-primary/20 bg-black p-4 flex items-center gap-3 relative">
+                  <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
+                  <span className="text-primary/60 text-xs font-light ml-3">{level.num}</span>
+                  <span className="text-sm font-medium text-foreground uppercase tracking-wide">{level.name}</span>
                 </div>
               ))}
             </div>
