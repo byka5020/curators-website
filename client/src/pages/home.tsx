@@ -3,6 +3,8 @@ import { ExternalLink, ArrowRight, BookOpen, Trophy, Users, Package } from "luci
 import { Link } from "wouter";
 import { socialLinks, siteStats } from "@/data/siteStats";
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { AnimatedSection } from "@/components/AnimatedSection";
 import galleryHero from "@assets/e27d6ea8b5bd8f646777eb4d534e62d8_1761899036239.jpg";
 
 export default function Home() {
@@ -23,9 +25,12 @@ export default function Home() {
       <div className="-mt-16">
       {/* Hero Section with Darkened Black Filter - Full Screen */}
       <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
-        {/* Background Image */}
-        <div 
+        {/* Background Image - Animated Zoom Out */}
+        <motion.div 
           className="absolute inset-0 hero-bg-home"
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2, ease: [0.25, 0.4, 0.25, 1] }}
           style={{
             backgroundImage: `url(${galleryHero})`,
             backgroundRepeat: 'no-repeat',
@@ -43,23 +48,29 @@ export default function Home() {
         
         {!hideHeroText && (
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
-          {/* Main Title */}
-          <h1 
+          {/* Main Title - Animated */}
+          <motion.h1 
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-none"
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-hero-title"
           >
             CURATORS
-          </h1>
+          </motion.h1>
 
-          {/* Slogan */}
-          <p 
+          {/* Slogan - Animated */}
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
             className="text-sm sm:text-base md:text-lg text-foreground/90 font-light italic"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-slogan"
           >
             Edit mind, not video.
-          </p>
+          </motion.p>
         </div>
         )}
       </section>
@@ -69,173 +80,193 @@ export default function Home() {
         <div className="max-w-6xl mx-auto space-y-32">
           
           {/* Stats Section */}
-          <div>
+          <AnimatedSection>
             <h2 className="text-3xl md:text-4xl font-bold text-center text-primary mb-16" style={{ fontFamily: 'Playfair Display, serif' }}>
               Our Community
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
-              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-editors">
-                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
-                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.activeEditors}+</div>
-                <div className="text-xs uppercase tracking-wide text-muted-foreground">active editors</div>
-              </div>
-              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-members">
-                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
-                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.totalMembers}+</div>
-                <div className="text-xs uppercase tracking-wide text-muted-foreground">Discord members</div>
-              </div>
-              <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-reach">
-                <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
-                <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>50M+</div>
-                <div className="text-xs uppercase tracking-wide text-muted-foreground">total reach</div>
-              </div>
+              <AnimatedSection delay={0.1}>
+                <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-editors">
+                  <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                  <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.activeEditors}+</div>
+                  <div className="text-xs uppercase tracking-wide text-muted-foreground">active editors</div>
+                </div>
+              </AnimatedSection>
+              <AnimatedSection delay={0.2}>
+                <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-members">
+                  <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                  <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>{siteStats.community.totalMembers}+</div>
+                  <div className="text-xs uppercase tracking-wide text-muted-foreground">Discord members</div>
+                </div>
+              </AnimatedSection>
+              <AnimatedSection delay={0.3}>
+                <div className="border border-primary/30 bg-black p-8 text-center relative overflow-hidden" data-testid="stat-reach">
+                  <div className="absolute top-0 left-0 w-full h-0.5 bg-primary/40" />
+                  <div className="text-2xl md:text-3xl font-bold text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>50M+</div>
+                  <div className="text-xs uppercase tracking-wide text-muted-foreground">total reach</div>
+                </div>
+              </AnimatedSection>
             </div>
-          </div>
+          </AnimatedSection>
 
           {/* About Preview */}
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Gallery of Modern Creators
-            </h2>
-            <p className="text-base leading-normal text-foreground/85">
-              Curators began as a small creative circle that believed editing is more than cutting videos — it's the art of shaping how people see the world.
-              We unite editors, designers, and storytellers to build a new creative culture where art, technology, and purpose merge.
-            </p>
-            <div className="pt-4">
-              <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
-                <Link href="/about">
-                  Learn Our Story
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+          <AnimatedSection>
+            <div className="max-w-4xl mx-auto text-center space-y-6">
+              <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Gallery of Modern Creators
+              </h2>
+              <p className="text-base leading-normal text-foreground/85">
+                Curators began as a small creative circle that believed editing is more than cutting videos — it's the art of shaping how people see the world.
+                We unite editors, designers, and storytellers to build a new creative culture where art, technology, and purpose merge.
+              </p>
+              <div className="pt-4">
+                <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
+                  <Link href="/about">
+                    Learn Our Story
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-          </div>
+          </AnimatedSection>
 
           {/* Community Levels Preview */}
-          <div>
-            <div className="flex justify-center mb-8">
-              <div className="w-24 h-0.5 bg-primary/40" />
+          <AnimatedSection>
+            <div>
+              <div className="flex justify-center mb-8">
+                <div className="w-24 h-0.5 bg-primary/40" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-center text-primary mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Five Levels of Growth
+              </h2>
+              <p className="text-base text-center text-foreground/85 mb-12 max-w-3xl mx-auto">
+                Our structure defines growth. Every level represents a deeper understanding of visual storytelling — from first edit to artistic mastery.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
+                {[
+                  { num: "1", name: "Overlayer" },
+                  { num: "2", name: "Editor" },
+                  { num: "3", name: "Curator" },
+                  { num: "4", name: "Composer" },
+                  { num: "5", name: "Designer" }
+                ].map((level, idx) => (
+                  <AnimatedSection key={level.num} delay={idx * 0.1}>
+                    <div className="border border-primary/20 bg-black p-4 flex items-center gap-3 relative">
+                      <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
+                      <span className="text-primary/60 text-xs font-light ml-3">{level.num}</span>
+                      <span className="text-sm font-medium text-foreground uppercase tracking-wide">{level.name}</span>
+                    </div>
+                  </AnimatedSection>
+                ))}
+              </div>
+              <div className="text-center">
+                <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
+                  <Link href="/community">
+                    Explore Community
+                    <Users className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-center text-primary mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Five Levels of Growth
-            </h2>
-            <p className="text-base text-center text-foreground/85 mb-12 max-w-3xl mx-auto">
-              Our structure defines growth. Every level represents a deeper understanding of visual storytelling — from first edit to artistic mastery.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
-              {[
-                { num: "1", name: "Overlayer" },
-                { num: "2", name: "Editor" },
-                { num: "3", name: "Curator" },
-                { num: "4", name: "Composer" },
-                { num: "5", name: "Designer" }
-              ].map((level) => (
-                <div key={level.num} className="border border-primary/20 bg-black p-4 flex items-center gap-3 relative">
-                  <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
-                  <span className="text-primary/60 text-xs font-light ml-3">{level.num}</span>
-                  <span className="text-sm font-medium text-foreground uppercase tracking-wide">{level.name}</span>
-                </div>
-              ))}
-            </div>
-            <div className="text-center">
-              <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
-                <Link href="/community">
-                  Explore Community
-                  <Users className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+          </AnimatedSection>
 
           {/* Championship Preview */}
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="flex justify-center mb-8">
-              <div className="w-24 h-0.5 bg-primary/40" />
+          <AnimatedSection>
+            <div className="max-w-4xl mx-auto text-center space-y-6">
+              <div className="flex justify-center mb-8">
+                <div className="w-24 h-0.5 bg-primary/40" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Short Editing Championship
+              </h2>
+              <p className="text-base leading-normal text-foreground/85">
+                Mongolia's first national creative battle for editors — a stage where discipline meets imagination.
+                Three rounds of competition testing creativity, storytelling, and technique. 
+                Judged by expert editors and public votes.
+              </p>
+              <div className="pt-4">
+                <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
+                  <Link href="/championship">
+                    View Championship
+                    <Trophy className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Short Editing Championship
-            </h2>
-            <p className="text-base leading-normal text-foreground/85">
-              Mongolia's first national creative battle for editors — a stage where discipline meets imagination.
-              Three rounds of competition testing creativity, storytelling, and technique. 
-              Judged by expert editors and public votes.
-            </p>
-            <div className="pt-4">
-              <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
-                <Link href="/championship">
-                  View Championship
-                  <Trophy className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+          </AnimatedSection>
 
           {/* Editors Preview */}
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="flex justify-center mb-8">
-              <div className="w-24 h-0.5 bg-primary/40" />
+          <AnimatedSection>
+            <div className="max-w-4xl mx-auto text-center space-y-6">
+              <div className="flex justify-center mb-8">
+                <div className="w-24 h-0.5 bg-primary/40" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+                The Artists Behind the Cut
+              </h2>
+              <p className="text-base leading-normal text-foreground/85">
+                In Curators, editors are not just technicians — they are storytellers, craftsmen, and digital artists.
+                Each frame they create carries rhythm, emotion, and meaning.
+              </p>
+              <div className="pt-4">
+                <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
+                  <Link href="/editors">
+                    Meet Our Editors
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
-              The Artists Behind the Cut
-            </h2>
-            <p className="text-base leading-normal text-foreground/85">
-              In Curators, editors are not just technicians — they are storytellers, craftsmen, and digital artists.
-              Each frame they create carries rhythm, emotion, and meaning.
-            </p>
-            <div className="pt-4">
-              <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
-                <Link href="/editors">
-                  Meet Our Editors
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+          </AnimatedSection>
 
           {/* Resources Preview */}
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="flex justify-center mb-8">
-              <div className="w-24 h-0.5 bg-primary/40" />
+          <AnimatedSection>
+            <div className="max-w-4xl mx-auto text-center space-y-6">
+              <div className="flex justify-center mb-8">
+                <div className="w-24 h-0.5 bg-primary/40" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Creative Toolkit
+              </h2>
+              <p className="text-base leading-normal text-foreground/85">
+                A living library of learning materials, templates, mindset guides, and community tools.
+                From editing packs to creative psychology — everything designed to help you create with clarity and discipline.
+              </p>
+              <div className="pt-4">
+                <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
+                  <Link href="/resources">
+                    Explore Resources
+                    <Package className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Creative Toolkit
-            </h2>
-            <p className="text-base leading-normal text-foreground/85">
-              A living library of learning materials, templates, mindset guides, and community tools.
-              From editing packs to creative psychology — everything designed to help you create with clarity and discipline.
-            </p>
-            <div className="pt-4">
-              <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
-                <Link href="/resources">
-                  Explore Resources
-                  <Package className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+          </AnimatedSection>
 
           {/* Final CTA */}
-          <div className="text-center space-y-8">
-            <div className="flex justify-center mb-8">
-              <div className="w-24 h-0.5 bg-primary/40" />
+          <AnimatedSection>
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-8">
+                <div className="w-24 h-0.5 bg-primary/40" />
+              </div>
+              <p 
+                className="text-lg md:text-xl text-foreground/90 italic"
+                style={{ fontFamily: 'Playfair Display, serif' }}
+              >
+                Join our movement. Edit your mind. Curate your craft.
+              </p>
+              <Button
+                asChild
+                size="lg"
+                data-testid="button-join-community"
+              >
+                <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+                  Join Community
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
             </div>
-            <p 
-              className="text-lg md:text-xl text-foreground/90 italic"
-              style={{ fontFamily: 'Playfair Display, serif' }}
-            >
-              Join our movement. Edit your mind. Curate your craft.
-            </p>
-            <Button
-              asChild
-              size="lg"
-              data-testid="button-join-community"
-            >
-              <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
-                Join Community
-                <ExternalLink className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
-          </div>
+          </AnimatedSection>
 
         </div>
       </section>
