@@ -25,11 +25,9 @@ export default function Home() {
       <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
         {/* Background Image */}
         <div 
-          className="absolute inset-0"
+          className="absolute inset-0 hero-bg-home"
           style={{
             backgroundImage: `url(${galleryHero})`,
-            backgroundSize: '130%',
-            backgroundPosition: '65% 32%',
             backgroundRepeat: 'no-repeat',
           }}
         />

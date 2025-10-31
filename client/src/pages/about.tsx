@@ -23,11 +23,9 @@ export default function About() {
       <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
         {/* Background Image */}
         <div 
-          className="absolute inset-0"
+          className="absolute inset-0 hero-bg-about"
           style={{
             backgroundImage: `url(${aboutBg})`,
-            backgroundSize: '115%', // Zoom: change this (100%=normal, 120%=more zoom)
-            backgroundPosition: '50% 50%', // Position: left% top% (50% 50%=center)
             backgroundRepeat: 'no-repeat',
           }}
         />
