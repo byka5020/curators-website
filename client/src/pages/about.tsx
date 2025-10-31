@@ -49,7 +49,7 @@ export default function About() {
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-about-title"
           >
-            CURATORS
+            ABOUT
           </h1>
 
           {/* Subtitle */}
