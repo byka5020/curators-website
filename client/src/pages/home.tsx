@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import { socialLinks, siteStats } from "@/data/siteStats";
 import { useState, useEffect } from "react";
-import galleryHero from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
+import galleryHero from "@assets/e27d6ea8b5bd8f646777eb4d534e62d8_1761899036239.jpg";
 
 export default function Home() {
   const [showStats, setShowStats] = useState(false);
@@ -33,13 +33,13 @@ export default function Home() {
           }}
         />
         
-        {/* Darker Black Filter Overlay (increased opacity) */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/92 to-black/95" />
+        {/* Black Filter Overlay - Lighter for better image visibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/65 to-black/70" />
         
         {/* Golden radial glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
         
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8">
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title - Smaller */}
           <h1 
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-primary tracking-tight leading-none"
@@ -49,9 +49,9 @@ export default function Home() {
             CURATORS
           </h1>
 
-          {/* Slogan */}
+          {/* Slogan - Moved closer */}
           <p 
-            className="text-xl sm:text-2xl md:text-3xl text-foreground/90 font-light italic pt-4"
+            className="text-xl sm:text-2xl md:text-3xl text-foreground/90 font-light italic"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-slogan"
           >
