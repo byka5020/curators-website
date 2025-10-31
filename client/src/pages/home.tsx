@@ -75,22 +75,18 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-bold text-center text-primary mb-16" style={{ fontFamily: 'Playfair Display, serif' }}>
               Our Community
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto mb-12">
-              <div className="text-center" data-testid="stat-members">
-                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{siteStats.community.totalMembers}+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Community Members</div>
-              </div>
-              <div className="text-center" data-testid="stat-projects">
-                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{siteStats.community.projectsCompleted}+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Projects Completed</div>
-              </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-12">
               <div className="text-center" data-testid="stat-editors">
-                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{siteStats.community.activeEditors}+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Active Editors</div>
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2">{siteStats.community.activeEditors}+</div>
+                <div className="text-xs md:text-sm text-muted-foreground">active editors</div>
               </div>
-              <div className="text-center" data-testid="stat-countries">
-                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{siteStats.community.countriesRepresented}</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Countries</div>
+              <div className="text-center" data-testid="stat-members">
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2">{siteStats.community.totalMembers}+</div>
+                <div className="text-xs md:text-sm text-muted-foreground">Discord members</div>
+              </div>
+              <div className="text-center" data-testid="stat-reach">
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-2">50M+</div>
+                <div className="text-xs md:text-sm text-muted-foreground">total reach</div>
               </div>
             </div>
           </div>

@@ -201,12 +201,12 @@ export default function Community() {
 
           {/* Statistics Block */}
           <div className="text-center space-y-6">
-            <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 text-lg md:text-xl font-semibold">
-              <span className="text-primary" data-testid="stat-members">{siteStats.community.totalMembers}+ Members</span>
+            <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 text-base md:text-lg font-semibold">
+              <span className="text-primary" data-testid="stat-editors">{siteStats.community.activeEditors}+ active editors</span>
               <span className="text-muted-foreground">|</span>
-              <span className="text-primary" data-testid="stat-editors">{siteStats.community.activeEditors}+ Active Editors</span>
+              <span className="text-primary" data-testid="stat-members">{siteStats.community.totalMembers}+ Discord members</span>
               <span className="text-muted-foreground">|</span>
-              <span className="text-primary" data-testid="stat-reach">50M+ Total Reach</span>
+              <span className="text-primary" data-testid="stat-reach">50M+ total reach</span>
             </div>
             <p className="text-base text-muted-foreground italic">
               A digital nation of editors — connected through Discord, bonded through creation.

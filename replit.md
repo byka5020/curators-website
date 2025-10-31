@@ -148,20 +148,33 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (October 31, 2025)
 
+**Text Size Optimization (Latest)**
+- Reduced ALL text sizes by ~20-25% across entire site for cleaner minimalist aesthetic
+- Hero titles: `text-4xl...lg:text-7xl` → `text-3xl...lg:text-6xl`
+- Section headings: `text-3xl md:text-4xl` → `text-2xl md:text-3xl`
+- Paragraphs: `text-lg` → `text-base`
+- Line spacing: `leading-relaxed` → `leading-normal` for tighter, more compact lines
+- Stats numbers: `text-3xl md:text-4xl` → `text-2xl md:text-3xl` (smaller, less bold)
+- Synced community stats between home and community pages:
+  - 850+ active editors
+  - 2700+ Discord members  
+  - 50M+ total reach
+- Changed home page stats grid from 4 columns to 3 columns
+
 **Extreme Minimalism Implementation**
 - Removed "CURATORS" branding from header - now shows ONLY hamburger menu
 - Implemented scroll-triggered stats reveal (appears after 300px scroll using conditional rendering)
-- Reduced main title size from text-9xl to text-8xl for cleaner presentation
 - Increased hero overlay opacity to 90-95% for darker, more dramatic backgrounds
 - Added gallery photo backgrounds to ALL pages (not just home)
-- Updated community stats to accurate numbers: 2,700+ members, 5,200+ projects, 850+ active editors
 - Removed all empty space issues by using conditional rendering instead of opacity-only hiding
+- Button sizes reduced from px-10/12 py-6/7 to px-6 py-3
 
 **Design Philosophy**
 - Show only essential elements on first view: main title, slogan, hamburger menu
 - Reveal detailed information progressively through scrolling
 - Maximize empty space and visual breathing room
 - Minimize text and information density for gallery-like aesthetic
+- **Less is more**: Smaller text creates more refined, elegant presentation
 
 ### Design Guidelines Reference
 The project includes comprehensive branding documentation defining:
