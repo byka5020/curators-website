@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Users, BookOpen, Handshake, TrendingUp, ExternalLink, MessageCircle } from "lucide-react";
 import { socialLinks, siteStats } from "@/data/siteStats";
+import galleryHero from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
 
 const features = [
   {
@@ -31,24 +32,36 @@ const features = [
 
 export default function Community() {
   return (
-    <div className="min-h-screen py-20 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 border-2 border-primary/30 mb-6">
-            <MessageCircle className="w-10 h-10 text-primary" />
-          </div>
+    <div className="min-h-screen -mt-16">
+      {/* Hero Section with Background Photo */}
+      <section className="relative h-[60vh] flex items-center justify-center px-4">
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${galleryHero})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/92 to-black" />
+        
+        <div className="relative z-10 text-center max-w-4xl mx-auto">
           <h1 
-            className="text-5xl md:text-6xl font-bold text-foreground mb-6"
+            className="text-5xl sm:text-6xl md:text-7xl font-bold text-primary mb-4"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-community-title"
           >
             Join the Movement
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Whether you're crafting viral reels or cinematic masterpieces, Curators is your creative home.
+          <p className="text-lg sm:text-xl text-foreground/80 italic" style={{ fontFamily: 'Playfair Display, serif' }}>
+            Your creative home awaits
           </p>
         </div>
+      </section>
+
+      {/* Content Section */}
+      <div className="bg-black py-20 px-4">
+        <div className="max-w-6xl mx-auto">
 
         {/* Feature Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
@@ -100,6 +113,7 @@ export default function Community() {
           <p className="mt-6 text-sm text-muted-foreground">
             Free to join. No gatekeeping. Just creativity.
           </p>
+        </div>
         </div>
       </div>
     </div>

@@ -84,10 +84,8 @@ export default function Home() {
             </div>
           </div>
 
-          </div>
-
           {/* Join Community CTA */}
-          <div className="pt-12">
+          <div className="pt-12 text-center">
             <Button
               asChild
               size="lg"
