@@ -31,19 +31,19 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         </SheetHeader>
 
         <div className="space-y-8">
-          {/* Navigation Menu - Compact & Artistic */}
+          {/* Navigation Menu - Compact & Minimal */}
           <nav className="space-y-1">
             {menuItems.map((item) => (
               <Link 
                 key={item.path} 
                 href={item.path}
                 onClick={handleNavClick}
-                className={`block px-3 py-2 text-lg transition-colors duration-200 ${
+                className={`block px-3 py-2 text-base font-light tracking-wide transition-colors duration-200 ${
                   location === item.path
                     ? "text-primary"
                     : "text-foreground/70 hover:text-primary"
                 }`}
-                style={{ fontFamily: 'Playfair Display, serif' }}
+                style={{ fontFamily: 'Montserrat, sans-serif', letterSpacing: '0.05em' }}
                 data-testid={`nav-link-${item.label.toLowerCase()}`}
               >
                 {item.label}

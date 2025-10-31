@@ -15,7 +15,7 @@ export function Header() {
             size="icon"
             variant="ghost"
             onClick={() => setIsMenuOpen(true)}
-            className="hover:bg-transparent no-default-hover-elevate no-default-active-elevate"
+            className="bg-black/40 backdrop-blur-sm hover:bg-black/60"
             data-testid="button-menu-toggle"
           >
             <Menu className="h-6 w-6 text-primary" />

@@ -33,11 +33,8 @@ export default function Home() {
           }}
         />
         
-        {/* Black Filter Overlay - Lighter for better image visibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/65 to-black/70" />
-        
-        {/* Golden radial glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
+        {/* Golden radial glow - No dark filter */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none" />
         
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title - Smaller */}
