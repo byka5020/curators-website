@@ -1,27 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import { socialLinks, siteStats } from "@/data/siteStats";
-import { useState, useEffect } from "react";
 import galleryHero from "@assets/e27d6ea8b5bd8f646777eb4d534e62d8_1761899036239.jpg";
 
 export default function Home() {
-  const [showStats, setShowStats] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setShowStats(scrollPosition > 300);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <>
       <div className="-mt-16">
-      {/* Hero Section with Darkened Black Filter - Full Screen */}
-      <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
+      {/* Angel Background Image at Top - No Hero Text */}
+      <section className="relative h-[60vh] overflow-hidden">
         {/* Background Image */}
         <div 
           className="absolute inset-0"
@@ -36,38 +24,15 @@ export default function Home() {
         {/* Black Filter Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/65 to-black/70" />
         
-        {/* Bottom Fade to Black - Creates smooth transition */}
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
+        {/* Bottom Fade to Black - Creates smooth transition to stats */}
+        <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-b from-transparent to-black pointer-events-none" />
         
         {/* Golden radial glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
-        
-        {!showStats && (
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
-          {/* Main Title - Smaller */}
-          <h1 
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none"
-            style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
-            data-testid="text-hero-title"
-          >
-            CURATORS
-          </h1>
-
-          {/* Slogan - Smaller */}
-          <p 
-            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-            data-testid="text-slogan"
-          >
-            Edit mind, not video.
-          </p>
-        </div>
-        )}
       </section>
 
-      {/* Stats Section - Appears on Scroll */}
-      {showStats && (
-      <section className="py-20 px-4 bg-black animate-in fade-in slide-in-from-bottom-4 duration-700">
+      {/* Stats Section - Always visible, directly below angel image */}
+      <section className="py-20 px-4 bg-black">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold text-center text-primary mb-16" style={{ fontFamily: 'Playfair Display, serif' }}>
             Our Community
@@ -107,7 +72,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      )}
       </div>
     </>
   );
