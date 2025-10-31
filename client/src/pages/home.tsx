@@ -27,8 +27,8 @@ export default function Home() {
           className="absolute inset-0"
           style={{
             backgroundImage: `url(${galleryHero})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center top',
+            backgroundSize: '115%',
+            backgroundPosition: '75% 35%',
             backgroundRepeat: 'no-repeat',
           }}
         />
