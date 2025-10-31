@@ -156,7 +156,7 @@ Preferred communication style: Simple, everyday language.
 - Line spacing: `leading-relaxed` → `leading-normal` for tighter, more compact lines
 - Stats numbers: `text-3xl md:text-4xl` → `text-2xl md:text-3xl` (smaller, less bold)
 - Synced community stats between home and community pages:
-  - 850+ active editors
+  - 50+ active editors
   - 2700+ Discord members  
   - 50M+ total reach
 - Changed home page stats grid from 4 columns to 3 columns

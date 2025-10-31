@@ -3,7 +3,7 @@
 export const siteStats = {
   community: {
     totalMembers: 2700,
-    activeEditors: 850,
+    activeEditors: 50,
     projectsCompleted: 5200,
     countriesRepresented: 15,
   },
