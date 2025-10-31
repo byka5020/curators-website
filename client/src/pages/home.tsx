@@ -18,7 +18,8 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen -mt-16">
+    <>
+      <div className="min-h-screen -mt-16">
       {/* Hero Section with Darkened Black Filter - Full Screen */}
       <section className="relative min-h-screen flex items-center justify-center px-4 pt-20 pb-20">
         {/* Background Image */}
@@ -60,7 +61,8 @@ export default function Home() {
       </section>
 
       {/* Stats Section - Appears on Scroll */}
-      <section className={`py-20 px-4 bg-black transition-all duration-700 ${showStats ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+      {showStats && (
+      <section className="py-20 px-4 bg-black animate-in fade-in slide-in-from-bottom-4 duration-700">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold text-center text-primary mb-16" style={{ fontFamily: 'Playfair Display, serif' }}>
             Our Community
@@ -100,6 +102,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </div>
+      )}
+      </div>
+    </>
   );
 }

@@ -2,7 +2,6 @@ import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { MobileNav } from "./MobileNav";
-import { Link } from "wouter";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
