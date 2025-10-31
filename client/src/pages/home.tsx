@@ -36,6 +36,9 @@ export default function Home() {
         {/* Black Filter Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/65 to-black/70" />
         
+        {/* Bottom Fade to Black - Creates smooth transition */}
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
+        
         {/* Golden radial glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
         
