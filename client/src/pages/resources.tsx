@@ -54,10 +54,10 @@ export default function Resources() {
       <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
         {/* Background Image */}
         <div 
-          className="absolute inset-0 bg-center md:bg-[70%_20%]"
+          className="absolute inset-0 bg-center md:bg-[0%_14%]"
           style={{
             backgroundImage: `url(${resourcesBg})`,
-            backgroundSize: 'cover',
+            backgroundSize: '135%',
             backgroundRepeat: 'no-repeat',
           }}
         />

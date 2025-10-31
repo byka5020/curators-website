@@ -54,10 +54,10 @@ export default function Community() {
       <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
         {/* Background Image */}
         <div 
-          className="absolute inset-0 bg-center md:bg-[40%_20%]"
+          className="absolute inset-0 bg-center md:bg-[100%_20%]"
           style={{
             backgroundImage: `url(${communityBg})`,
-            backgroundSize: '120%',
+            backgroundSize: '130%',
             backgroundRepeat: 'no-repeat',
           }}
         />
