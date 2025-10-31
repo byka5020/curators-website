@@ -1,120 +1,301 @@
 import { Button } from "@/components/ui/button";
-import { Trophy, Calendar, DollarSign, Users, ArrowRight } from "lucide-react";
-import { siteStats, socialLinks } from "@/data/siteStats";
-import galleryHero from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
+import { ExternalLink, Handshake } from "lucide-react";
+import { socialLinks } from "@/data/siteStats";
+import { useState, useEffect } from "react";
+import championshipBg from "@assets/e6ab8ee37b91ddf03c17421d5f23182f_1761911502960.jpg";
+
+const rounds = [
+  {
+    number: "1",
+    name: "Concept & Cut",
+    description: "Editors receive identical source footage and must create a short (≤ 30s) edit expressing emotion and rhythm.",
+  },
+  {
+    number: "2",
+    name: "Story & Sound",
+    description: "Participants remix given materials with music and sound design, creating narrative cohesion.",
+  },
+  {
+    number: "3",
+    name: "Final Masterpiece",
+    description: "Top 20 editors deliver their final version — judged for originality, flow, and audience impact.",
+  },
+];
 
 export default function Championship() {
+  const [hideHeroText, setHideHeroText] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      setHideHeroText(scrollPosition > 200);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <div className="min-h-screen -mt-16">
-      {/* Hero Section with Background Photo */}
-      <section className="relative h-[60vh] flex items-center justify-center px-4">
+      {/* Hero Section - Full Screen with Art Studio Background */}
+      <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
+        {/* Background Image */}
         <div 
           className="absolute inset-0"
           style={{
-            backgroundImage: `url(${galleryHero})`,
+            backgroundImage: `url(${championshipBg})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/92 to-black" />
         
-        <div className="relative z-10 text-center max-w-4xl mx-auto">
+        {/* Black Filter Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/75 to-black/80" />
+        
+        {/* Bottom Fade to Black */}
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
+        
+        {/* Golden radial glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
+        
+        {!hideHeroText && (
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
+          {/* Main Title */}
           <h1 
-            className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary mb-4"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-tight"
+            style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-championship-title"
           >
-            Short Editing Championship
+            SHORT EDITING CHAMPIONSHIP
           </h1>
-          <p className="text-lg sm:text-xl text-foreground/80 italic" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Compete. Showcase. Win.
+
+          {/* Subtitle */}
+          <p 
+            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="text-championship-subtitle"
+          >
+            Where editors become legends.
           </p>
         </div>
+        )}
       </section>
 
-      {/* Content Section */}
-      <div className="bg-black py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-
-        {/* Key Info Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
-          <div className="bg-card/40 border border-border/40 rounded-md p-6 text-center">
-            <Calendar className="w-8 h-8 text-primary mx-auto mb-3" />
-            <div className="text-sm text-muted-foreground mb-1">Edition</div>
-            <div className="text-2xl font-bold text-foreground">#{siteStats.championship.currentEdition}</div>
-          </div>
-          <div className="bg-card/40 border border-border/40 rounded-md p-6 text-center">
-            <DollarSign className="w-8 h-8 text-primary mx-auto mb-3" />
-            <div className="text-sm text-muted-foreground mb-1">Prize Pool</div>
-            <div className="text-2xl font-bold text-foreground">{siteStats.championship.prizePool}</div>
-          </div>
-          <div className="bg-card/40 border border-border/40 rounded-md p-6 text-center">
-            <Users className="w-8 h-8 text-primary mx-auto mb-3" />
-            <div className="text-sm text-muted-foreground mb-1">Participants</div>
-            <div className="text-2xl font-bold text-foreground">{siteStats.championship.totalParticipants}+</div>
-          </div>
-          <div className="bg-card/40 border border-border/40 rounded-md p-6 text-center">
-            <Trophy className="w-8 h-8 text-primary mx-auto mb-3" />
-            <div className="text-sm text-muted-foreground mb-1">Categories</div>
-            <div className="text-2xl font-bold text-foreground">{siteStats.championship.categories}</div>
-          </div>
-        </div>
-
-        {/* About Championship */}
-        <div className="space-y-8 mb-16">
-          <div className="bg-card/40 border border-border/40 rounded-md p-8">
-            <h2 className="text-3xl font-bold text-foreground mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-              What is the Championship?
-            </h2>
-            <p className="text-lg text-foreground/80 leading-relaxed mb-4">
-              The Curators Short Editing Championship is our flagship event where editors from across Mongolia and beyond 
-              compete in various categories. From viral social media content to cinematic storytelling, this is where 
-              editing excellence meets recognition.
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              Each edition features new themes, guest judges from the industry, and opportunities to network with 
-              brands and creators looking for talented editors.
+      {/* Content Section - Black Background */}
+      <section className="py-20 px-4 bg-black">
+        <div className="max-w-5xl mx-auto space-y-20">
+          
+          {/* Intro Paragraph */}
+          <div className="max-w-4xl mx-auto">
+            <p 
+              className="text-lg md:text-xl leading-relaxed text-foreground/85 text-center"
+              data-testid="text-intro"
+            >
+              The Short Editing Championship is Mongolia's first national creative battle for editors — a stage where discipline meets imagination.
+              Each participant transforms raw clips into storytelling art. The goal is not only to edit videos but to edit minds.
             </p>
           </div>
 
-          {/* Categories */}
+          {/* Overview Block */}
           <div>
-            <h2 className="text-3xl font-bold text-foreground mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Competition Categories
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-overview-heading"
+            >
+              About the Championship
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {["Social Media Reels", "Cinematic Storytelling", "Music Videos", "Commercial Edits"].map((category, index) => (
-                <div key={index} className="bg-card/40 border border-border/40 rounded-md p-6">
-                  <h3 className="text-xl font-bold text-foreground mb-2">{category}</h3>
-                  <p className="text-muted-foreground">Showcase your skills in this category and compete for prizes.</p>
+            <div className="space-y-6 max-w-4xl mx-auto">
+              <p className="text-lg leading-relaxed text-foreground/85">
+                This three-round competition brings together over 100 editors from across the country.
+                Each round tests creativity, storytelling, and technique.
+              </p>
+              <p className="text-lg leading-relaxed text-foreground/85">
+                Judged by expert editors and public votes, this event represents a new movement for Mongolian digital culture.
+              </p>
+            </div>
+          </div>
+
+          {/* Round Structure Block */}
+          <div>
+            {/* Golden Divider */}
+            <div className="flex justify-center mb-12">
+              <div className="w-24 h-0.5 bg-primary/40" />
+            </div>
+
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-12"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-format-heading"
+            >
+              Competition Format
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {rounds.map((round) => (
+                <div 
+                  key={round.number}
+                  className="text-center space-y-4"
+                  data-testid={`round-${round.number}`}
+                >
+                  <div className="flex justify-center">
+                    <div className="w-12 h-12 rounded-full bg-primary/20 border-2 border-primary/40 flex items-center justify-center">
+                      <span className="text-primary font-bold text-lg">{round.number}</span>
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground">
+                    Round {round.number} — {round.name}
+                  </h3>
+                  <p className="text-base text-muted-foreground leading-relaxed">
+                    {round.description}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
-        </div>
 
-        {/* CTA */}
-        <div className="text-center bg-gradient-to-b from-primary/10 to-transparent border border-primary/30 rounded-md p-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Ready to Compete?
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join our Discord community to get notified about upcoming championship dates, rules, and registration details.
-          </p>
-          <Button
-            asChild
-            size="lg"
-            className="text-lg px-12 py-7"
-            data-testid="button-register"
-          >
-            <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
-              JOIN COMMUNITY
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
-          </Button>
+          {/* Awards Block */}
+          <div>
+            {/* Golden Divider */}
+            <div className="flex justify-center mb-12">
+              <div className="w-24 h-0.5 bg-primary/40" />
+            </div>
+
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-4"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-awards-heading"
+            >
+              Champions & Recognition
+            </h2>
+            <p 
+              className="text-lg text-center text-muted-foreground mb-12"
+              data-testid="text-awards-subheading"
+            >
+              Two titles — One vision.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+              <div className="text-center space-y-3">
+                <h3 className="text-xl font-bold text-primary">Expert Champion</h3>
+                <p className="text-base text-muted-foreground">
+                  Chosen by professional editors and judges.
+                </p>
+              </div>
+              <div className="text-center space-y-3">
+                <h3 className="text-xl font-bold text-primary">Fan Champion</h3>
+                <p className="text-base text-muted-foreground">
+                  Voted by the community on Discord and social platforms.
+                </p>
+              </div>
+            </div>
+
+            {/* Quote Block */}
+            <blockquote 
+              className="text-center"
+              data-testid="text-awards-quote"
+            >
+              <p 
+                className="text-2xl md:text-3xl italic text-primary/90"
+                style={{ fontFamily: 'Playfair Display, serif' }}
+              >
+                "True victory belongs to those who edit with soul."
+              </p>
+            </blockquote>
+          </div>
+
+          {/* Impact Block */}
+          <div>
+            {/* Golden Divider */}
+            <div className="flex justify-center mb-12">
+              <div className="w-24 h-0.5 bg-primary/40" />
+            </div>
+
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-impact-heading"
+            >
+              Why It Matters
+            </h2>
+            <div className="space-y-6 max-w-4xl mx-auto">
+              <p className="text-lg leading-relaxed text-foreground/85">
+                This championship is more than competition — it's cultural evolution.
+                We aim to ignite a generation of creative editors who represent Mongolia globally.
+              </p>
+              <p className="text-lg leading-relaxed text-foreground/85">
+                Our last events reached 50 million+ people online and inspired thousands to begin editing.
+              </p>
+            </div>
+          </div>
+
+          {/* Sponsor & Partner Block */}
+          <div>
+            {/* Golden Divider */}
+            <div className="flex justify-center mb-12">
+              <div className="w-24 h-0.5 bg-primary/40" />
+            </div>
+
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-partners-heading"
+            >
+              Partners & Supporters
+            </h2>
+            <div className="max-w-4xl mx-auto">
+              <p className="text-lg leading-relaxed text-foreground/85 text-center">
+                Curators collaborates with brands and foundations to empower young talent and spread creative culture.
+                Partnership opportunities include co-branding, content sponsorship, and mentorship programs.
+              </p>
+            </div>
+          </div>
+
+          {/* Golden Divider */}
+          <div className="flex justify-center">
+            <div className="w-24 h-0.5 bg-primary/40" />
+          </div>
+
+          {/* CTA Block */}
+          <div className="text-center space-y-8">
+            <p 
+              className="text-xl md:text-2xl text-foreground/90 italic"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-cta"
+            >
+              Join the movement. Create your edit. Inspire a generation.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button
+                asChild
+                size="lg"
+                className="text-base px-10 py-6"
+                data-testid="button-register"
+              >
+                <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+                  Register Now
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+              
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="text-base px-10 py-6 bg-background/20 backdrop-blur-sm border-primary/40 hover:border-primary/60"
+                data-testid="button-partner"
+              >
+                <a href="/contact">
+                  Become a Partner
+                  <Handshake className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+          </div>
         </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
