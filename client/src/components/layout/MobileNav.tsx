@@ -39,18 +39,18 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           {/* Navigation Menu */}
           <nav className="space-y-2">
             {menuItems.map((item) => (
-              <Link key={item.path} href={item.path}>
-                <a
-                  onClick={handleNavClick}
-                  className={`block px-4 py-3 rounded-md text-base font-medium transition-all duration-200 hover-elevate ${
-                    location === item.path
-                      ? "bg-primary/10 text-primary border-l-4 border-primary"
-                      : "text-foreground/80 hover:bg-accent/50"
-                  }`}
-                  data-testid={`nav-link-${item.label.toLowerCase()}`}
-                >
-                  {item.label}
-                </a>
+              <Link 
+                key={item.path} 
+                href={item.path}
+                onClick={handleNavClick}
+                className={`block px-4 py-3 rounded-md text-base font-medium transition-all duration-200 hover-elevate ${
+                  location === item.path
+                    ? "bg-primary/10 text-primary border-l-4 border-primary"
+                    : "text-foreground/80 hover:bg-accent/50"
+                }`}
+                data-testid={`nav-link-${item.label.toLowerCase()}`}
+              >
+                {item.label}
               </Link>
             ))}
           </nav>

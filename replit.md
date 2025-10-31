@@ -2,7 +2,7 @@
 
 ## Overview
 
-A clean, elegant landing page for the Curators community - a creative movement for digital editors, storytellers, and artists. The application features a sophisticated black and gold aesthetic with a beautiful gallery photo background, creating an immersive yet simple experience that emphasizes community engagement. Built with React, TypeScript, and modern UI components.
+A clean, elegant landing page for the Curators community - a creative movement for digital editors, storytellers, and artists. The application features a sophisticated black and gold aesthetic with gallery photo backgrounds on every page, creating an immersive yet extremely minimalist experience. The design emphasizes progressive disclosure - showing only essential elements initially (main title, slogan, hamburger menu) with details revealed through scrolling. Built with React, TypeScript, and modern UI components.
 
 ## User Preferences
 
@@ -25,17 +25,22 @@ Preferred communication style: Simple, everyday language.
 - Design system follows "New York" style preset with custom color palette
 
 **Styling Approach**
+- **Extreme Minimalism**: Header contains only hamburger menu (no branding text)
+- **Progressive Disclosure**: Stats and detailed content hidden initially, revealed on scroll
 - Dark mode by default with pure black backgrounds (#000000)
+- Darkened hero overlays (90-95% opacity) for better text contrast
 - Custom color palette: Pure Black (#000000), Warm Gold (#D4AF37), Soft White/Gray for text
 - NO navy blue or burgundy/red colors - minimal, elegant palette
 - Typography: Playfair Display for headings, Inter for body text, Montserrat for CTAs
+- Reduced title sizes for cleaner presentation (text-8xl instead of text-9xl)
 - Tailwind custom theme with HSL color values for flexible theming
 
 **Visual Effects & Interactions**
-- Parallax scrolling effects for depth and immersion
-- Intersection Observer API for scroll-triggered animations
+- Scroll-triggered content reveal using React hooks (stats appear after 300px scroll)
+- Conditional rendering for progressive disclosure (no empty space when content hidden)
 - Smooth transitions and hover states following gallery exhibition patterns
 - Custom elevation system (elevate-1, elevate-2) for layered interaction feedback
+- Gallery photo backgrounds on all pages (Home, About, Community, Championship, Editors, Resources, Contact)
 
 ### Backend Architecture
 
@@ -93,9 +98,11 @@ Preferred communication style: Simple, everyday language.
 
 **Component Organization**
 - `/client/src/components/ui` - Shadcn UI component library
-- `/client/src/pages` - Route-level page components
+- `/client/src/components/layout` - Header and mobile navigation (minimal hamburger-only header)
+- `/client/src/pages` - Route-level page components (all with gallery backgrounds)
 - `/client/src/hooks` - Custom React hooks (mobile detection, toast notifications)
 - `/client/src/lib` - Utilities (cn, query client configuration)
+- `/client/src/data` - Static data (site stats, social links, menu items, top editors)
 
 ## External Dependencies
 
@@ -138,6 +145,23 @@ Preferred communication style: Simple, everyday language.
 ### Utilities
 - **date-fns** - Modern JavaScript date utility library
 - **nanoid** - Tiny, secure URL-friendly unique ID generator
+
+## Recent Changes (October 31, 2025)
+
+**Extreme Minimalism Implementation**
+- Removed "CURATORS" branding from header - now shows ONLY hamburger menu
+- Implemented scroll-triggered stats reveal (appears after 300px scroll using conditional rendering)
+- Reduced main title size from text-9xl to text-8xl for cleaner presentation
+- Increased hero overlay opacity to 90-95% for darker, more dramatic backgrounds
+- Added gallery photo backgrounds to ALL pages (not just home)
+- Updated community stats to accurate numbers: 2,700+ members, 5,200+ projects, 850+ active editors
+- Removed all empty space issues by using conditional rendering instead of opacity-only hiding
+
+**Design Philosophy**
+- Show only essential elements on first view: main title, slogan, hamburger menu
+- Reveal detailed information progressively through scrolling
+- Maximize empty space and visual breathing room
+- Minimize text and information density for gallery-like aesthetic
 
 ### Design Guidelines Reference
 The project includes comprehensive branding documentation defining:
