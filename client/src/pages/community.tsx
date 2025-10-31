@@ -76,7 +76,7 @@ export default function Community() {
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title */}
           <h1 
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-none"
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-community-title"
           >
@@ -85,7 +85,7 @@ export default function Community() {
 
           {/* Subtitle */}
           <p 
-            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
+            className="text-sm sm:text-base md:text-lg text-foreground/90 font-light italic"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-community-subtitle"
           >
@@ -102,7 +102,7 @@ export default function Community() {
           {/* Intro Paragraph */}
           <div className="max-w-4xl mx-auto">
             <p 
-              className="text-lg md:text-xl leading-relaxed text-foreground/85 text-center"
+              className="text-base md:text-lg leading-normal text-foreground/85 text-center"
               data-testid="text-intro"
             >
               Curators is more than a network of editors — it's a living gallery of creative minds.
@@ -118,7 +118,7 @@ export default function Community() {
             </div>
 
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-12"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-12"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-levels-heading"
             >
@@ -128,7 +128,7 @@ export default function Community() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
               {/* Left Column - Description */}
               <div className="flex items-center">
-                <p className="text-lg leading-relaxed text-foreground/85">
+                <p className="text-base leading-normal text-foreground/85">
                   Our structure defines growth. Every level represents a deeper understanding of visual storytelling — from first edit to artistic mastery.
                 </p>
               </div>
@@ -162,7 +162,7 @@ export default function Community() {
             </div>
 
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-4"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-4"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-features-heading"
             >

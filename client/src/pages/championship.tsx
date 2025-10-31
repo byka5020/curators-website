@@ -63,7 +63,7 @@ export default function Championship() {
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title */}
           <h1 
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-tight"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary tracking-tight leading-tight"
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-championship-title"
           >
@@ -72,7 +72,7 @@ export default function Championship() {
 
           {/* Subtitle */}
           <p 
-            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
+            className="text-sm sm:text-base md:text-lg text-foreground/90 font-light italic"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-championship-subtitle"
           >
@@ -89,7 +89,7 @@ export default function Championship() {
           {/* Intro Paragraph */}
           <div className="max-w-4xl mx-auto">
             <p 
-              className="text-lg md:text-xl leading-relaxed text-foreground/85 text-center"
+              className="text-base md:text-lg leading-normal text-foreground/85 text-center"
               data-testid="text-intro"
             >
               The Short Editing Championship is Mongolia's first national creative battle for editors — a stage where discipline meets imagination.
@@ -100,18 +100,18 @@ export default function Championship() {
           {/* Overview Block */}
           <div>
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-8"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-overview-heading"
             >
               About the Championship
             </h2>
             <div className="space-y-6 max-w-4xl mx-auto">
-              <p className="text-lg leading-relaxed text-foreground/85">
+              <p className="text-base leading-normal text-foreground/85">
                 This three-round competition brings together over 100 editors from across the country.
                 Each round tests creativity, storytelling, and technique.
               </p>
-              <p className="text-lg leading-relaxed text-foreground/85">
+              <p className="text-base leading-normal text-foreground/85">
                 Judged by expert editors and public votes, this event represents a new movement for Mongolian digital culture.
               </p>
             </div>
@@ -125,7 +125,7 @@ export default function Championship() {
             </div>
 
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-12"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-12"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-format-heading"
             >
@@ -163,7 +163,7 @@ export default function Championship() {
             </div>
 
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-4"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-4"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-awards-heading"
             >
@@ -197,7 +197,7 @@ export default function Championship() {
               data-testid="text-awards-quote"
             >
               <p 
-                className="text-2xl md:text-3xl italic text-primary/90"
+                className="text-lg md:text-xl italic text-primary/90"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >
                 "True victory belongs to those who edit with soul."
@@ -213,18 +213,18 @@ export default function Championship() {
             </div>
 
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-8"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-impact-heading"
             >
               Why It Matters
             </h2>
             <div className="space-y-6 max-w-4xl mx-auto">
-              <p className="text-lg leading-relaxed text-foreground/85">
+              <p className="text-base leading-normal text-foreground/85">
                 This championship is more than competition — it's cultural evolution.
                 We aim to ignite a generation of creative editors who represent Mongolia globally.
               </p>
-              <p className="text-lg leading-relaxed text-foreground/85">
+              <p className="text-base leading-normal text-foreground/85">
                 Our last events reached 50 million+ people online and inspired thousands to begin editing.
               </p>
             </div>
@@ -238,14 +238,14 @@ export default function Championship() {
             </div>
 
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-8"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-partners-heading"
             >
               Partners & Supporters
             </h2>
             <div className="max-w-4xl mx-auto">
-              <p className="text-lg leading-relaxed text-foreground/85 text-center">
+              <p className="text-base leading-normal text-foreground/85 text-center">
                 Curators collaborates with brands and foundations to empower young talent and spread creative culture.
                 Partnership opportunities include co-branding, content sponsorship, and mentorship programs.
               </p>

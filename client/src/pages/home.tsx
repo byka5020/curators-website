@@ -47,7 +47,7 @@ export default function Home() {
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title */}
           <h1 
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-none"
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-hero-title"
           >
@@ -56,7 +56,7 @@ export default function Home() {
 
           {/* Slogan */}
           <p 
-            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
+            className="text-sm sm:text-base md:text-lg text-foreground/90 font-light italic"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-slogan"
           >
@@ -72,35 +72,35 @@ export default function Home() {
           
           {/* Stats Section */}
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-center text-primary mb-16" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-primary mb-16" style={{ fontFamily: 'Playfair Display, serif' }}>
               Our Community
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto mb-12">
               <div className="text-center" data-testid="stat-members">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{siteStats.community.totalMembers}+</div>
-                <div className="text-sm md:text-base text-muted-foreground">Community Members</div>
+                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{siteStats.community.totalMembers}+</div>
+                <div className="text-xs md:text-sm text-muted-foreground">Community Members</div>
               </div>
               <div className="text-center" data-testid="stat-projects">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{siteStats.community.projectsCompleted}+</div>
-                <div className="text-sm md:text-base text-muted-foreground">Projects Completed</div>
+                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{siteStats.community.projectsCompleted}+</div>
+                <div className="text-xs md:text-sm text-muted-foreground">Projects Completed</div>
               </div>
               <div className="text-center" data-testid="stat-editors">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{siteStats.community.activeEditors}+</div>
-                <div className="text-sm md:text-base text-muted-foreground">Active Editors</div>
+                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{siteStats.community.activeEditors}+</div>
+                <div className="text-xs md:text-sm text-muted-foreground">Active Editors</div>
               </div>
               <div className="text-center" data-testid="stat-countries">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{siteStats.community.countriesRepresented}</div>
-                <div className="text-sm md:text-base text-muted-foreground">Countries</div>
+                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{siteStats.community.countriesRepresented}</div>
+                <div className="text-xs md:text-sm text-muted-foreground">Countries</div>
               </div>
             </div>
           </div>
 
           {/* About Preview */}
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
               Gallery of Modern Creators
             </h2>
-            <p className="text-lg leading-relaxed text-foreground/85">
+            <p className="text-base leading-normal text-foreground/85">
               Curators began as a small creative circle that believed editing is more than cutting videos — it's the art of shaping how people see the world.
               We unite editors, designers, and storytellers to build a new creative culture where art, technology, and purpose merge.
             </p>
@@ -119,10 +119,10 @@ export default function Home() {
             <div className="flex justify-center mb-8">
               <div className="w-24 h-0.5 bg-primary/40" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-primary mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h2 className="text-2xl md:text-3xl font-bold text-center text-primary mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
               Five Levels of Growth
             </h2>
-            <p className="text-lg text-center text-foreground/85 mb-8 max-w-3xl mx-auto">
+            <p className="text-base text-center text-foreground/85 mb-8 max-w-3xl mx-auto">
               Our structure defines growth. Every level represents a deeper understanding of visual storytelling — from first edit to artistic mastery.
             </p>
             <div className="flex justify-center gap-4 flex-wrap max-w-3xl mx-auto mb-8">
@@ -147,10 +147,10 @@ export default function Home() {
             <div className="flex justify-center mb-8">
               <div className="w-24 h-0.5 bg-primary/40" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
               Short Editing Championship
             </h2>
-            <p className="text-lg leading-relaxed text-foreground/85">
+            <p className="text-base leading-normal text-foreground/85">
               Mongolia's first national creative battle for editors — a stage where discipline meets imagination.
               Three rounds of competition testing creativity, storytelling, and technique. 
               Judged by expert editors and public votes.
@@ -170,10 +170,10 @@ export default function Home() {
             <div className="flex justify-center mb-8">
               <div className="w-24 h-0.5 bg-primary/40" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
               The Artists Behind the Cut
             </h2>
-            <p className="text-lg leading-relaxed text-foreground/85">
+            <p className="text-base leading-normal text-foreground/85">
               In Curators, editors are not just technicians — they are storytellers, craftsmen, and digital artists.
               Each frame they create carries rhythm, emotion, and meaning.
             </p>
@@ -192,10 +192,10 @@ export default function Home() {
             <div className="flex justify-center mb-8">
               <div className="w-24 h-0.5 bg-primary/40" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
               Creative Toolkit
             </h2>
-            <p className="text-lg leading-relaxed text-foreground/85">
+            <p className="text-base leading-normal text-foreground/85">
               A living library of learning materials, templates, mindset guides, and community tools.
               From editing packs to creative psychology — everything designed to help you create with clarity and discipline.
             </p>
@@ -215,7 +215,7 @@ export default function Home() {
               <div className="w-24 h-0.5 bg-primary/40" />
             </div>
             <p 
-              className="text-xl md:text-2xl text-foreground/90 italic"
+              className="text-lg md:text-xl text-foreground/90 italic"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
               Join our movement. Edit your mind. Curate your craft.

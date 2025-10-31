@@ -45,7 +45,7 @@ export default function About() {
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title */}
           <h1 
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-none"
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-about-title"
           >
@@ -54,7 +54,7 @@ export default function About() {
 
           {/* Subtitle */}
           <p 
-            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
+            className="text-sm sm:text-base md:text-lg text-foreground/90 font-light italic"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-about-subtitle"
           >
@@ -71,13 +71,13 @@ export default function About() {
           {/* Paragraph 1 - Origin Story */}
           <div className="space-y-6">
             <p 
-              className="text-lg leading-relaxed text-foreground/85"
+              className="text-base leading-normal text-foreground/85"
               data-testid="text-origin"
             >
               Curators began as a small creative circle that believed editing is more than cutting videos — it's the art of shaping how people see the world.
             </p>
             <p 
-              className="text-lg leading-relaxed text-foreground/85"
+              className="text-base leading-normal text-foreground/85"
               data-testid="text-community"
             >
               Today, we are a growing community of 2,700+ creators united under one vision: to turn creativity into discipline, and discipline into legacy.
@@ -87,13 +87,13 @@ export default function About() {
           {/* Paragraph 2 - Mission */}
           <div className="space-y-6">
             <p 
-              className="text-lg leading-relaxed text-foreground/85"
+              className="text-base leading-normal text-foreground/85"
               data-testid="text-mission"
             >
               Our mission is to empower creators to discover the artist within — not through tools, but through mindset.
             </p>
             <p 
-              className="text-lg leading-relaxed text-foreground/85"
+              className="text-base leading-normal text-foreground/85"
               data-testid="text-vision"
             >
               We unite editors, designers, and storytellers to build a new creative culture where art, technology, and purpose merge.
@@ -106,7 +106,7 @@ export default function About() {
             data-testid="text-quote"
           >
             <p 
-              className="text-2xl md:text-3xl italic text-primary/90 mb-4"
+              className="text-lg md:text-xl italic text-primary/90 mb-4"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
               "We dream our paint and we paint our dream."
@@ -119,13 +119,13 @@ export default function About() {
           {/* Paragraph 3 - Impact */}
           <div className="space-y-6">
             <p 
-              className="text-lg leading-relaxed text-foreground/85"
+              className="text-base leading-normal text-foreground/85"
               data-testid="text-impact"
             >
               Since our founding, Curators has organized two major creative events — including the Short Editing Championship — inspiring a new wave of young editors.
             </p>
             <p 
-              className="text-lg leading-relaxed text-foreground/85"
+              className="text-base leading-normal text-foreground/85"
               data-testid="text-reach"
             >
               Together, our members have reached over 50 million people across all social platforms.

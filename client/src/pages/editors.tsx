@@ -46,7 +46,7 @@ export default function Editors() {
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title */}
           <h1 
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-none"
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-editors-title"
           >
@@ -55,7 +55,7 @@ export default function Editors() {
 
           {/* Subtitle */}
           <p 
-            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
+            className="text-sm sm:text-base md:text-lg text-foreground/90 font-light italic"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-editors-subtitle"
           >
@@ -72,7 +72,7 @@ export default function Editors() {
           {/* Intro Paragraph */}
           <div className="max-w-4xl mx-auto">
             <p 
-              className="text-lg md:text-xl leading-relaxed text-foreground/85 text-center"
+              className="text-base md:text-lg leading-normal text-foreground/85 text-center"
               data-testid="text-intro"
             >
               In Curators, editors are not just technicians — they are storytellers, craftsmen, and digital artists.
@@ -84,14 +84,14 @@ export default function Editors() {
           {/* Overview Block - The Spirit of a Curator */}
           <div>
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-8"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-spirit-heading"
             >
               The Spirit of a Curator
             </h2>
             <div className="max-w-4xl mx-auto">
-              <p className="text-lg leading-relaxed text-foreground/85 text-center">
+              <p className="text-base leading-normal text-foreground/85 text-center">
                 Our editors redefine creativity in motion.
                 They work behind the screen, yet their impact reaches millions.
                 From short-form reels to cinematic storytelling, each editor builds art with precision, patience, and vision.
@@ -107,7 +107,7 @@ export default function Editors() {
             </div>
 
             <h2 
-              className="text-3xl md:text-4xl font-bold text-center text-primary mb-16"
+              className="text-2xl md:text-3xl font-bold text-center text-primary mb-16"
               style={{ fontFamily: 'Playfair Display, serif' }}
               data-testid="text-featured-heading"
             >
