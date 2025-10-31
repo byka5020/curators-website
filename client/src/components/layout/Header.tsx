@@ -18,7 +18,7 @@ export function Header() {
             className="hover:bg-transparent no-default-hover-elevate no-default-active-elevate"
             data-testid="button-menu-toggle"
           >
-            <Menu className="h-6 w-6 text-primary" />
+            <Menu className="h-8 w-8 text-primary" />
           </Button>
         </div>
       </header>

@@ -20,7 +20,7 @@ export function ScrollIndicator() {
       data-testid="scroll-indicator"
     >
       <ChevronDown 
-        className="w-8 h-8 text-primary/60" 
+        className="w-5 h-5 text-primary/60" 
         strokeWidth={1.5}
       />
     </motion.div>
