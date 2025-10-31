@@ -1,107 +1,260 @@
-import { Book, Video, Wrench, FileText } from "lucide-react";
-import galleryHero from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
+import { Button } from "@/components/ui/button";
+import { BookOpen, Package, Lightbulb, Users, ExternalLink, Download } from "lucide-react";
+import { socialLinks } from "@/data/siteStats";
+import { useState, useEffect } from "react";
+import resourcesBg from "@assets/8bb605414a528f2e917b82f96e81177f_1761912526279.jpg";
 
-const resources = [
+const resourceCategories = [
   {
-    icon: Video,
-    title: "Video Tutorials",
-    description: "Step-by-step guides covering editing techniques, software tutorials, and creative workflows.",
-    items: ["Beginner Fundamentals", "Advanced Techniques", "Software Masterclasses", "Creative Effects"],
+    icon: BookOpen,
+    title: "Learning",
+    description: "Video lessons, editing breakdowns, and storytelling tutorials — from beginner to master level.",
+    buttonText: "Watch Lessons",
+    buttonLink: socialLinks.discord,
   },
   {
-    icon: Book,
-    title: "Editing Guides",
-    description: "Comprehensive written guides and best practices for various editing styles and platforms.",
-    items: ["Social Media Editing", "Cinematic Storytelling", "Color Grading", "Audio Design"],
-  },
-  {
-    icon: Wrench,
-    title: "Tools & Plugins",
-    description: "Curated collection of essential software, plugins, and resources for editors.",
-    items: ["Recommended Software", "Essential Plugins", "Asset Libraries", "Workflow Tools"],
-  },
-  {
-    icon: FileText,
+    icon: Package,
     title: "Templates & Presets",
-    description: "Download professional templates, presets, and project files to accelerate your workflow.",
-    items: ["Premiere Presets", "After Effects Templates", "Color LUTs", "Sound Effects"],
+    description: "Editing packs, overlays, and assets curated by our top editors.",
+    buttonText: "Download Packs",
+    buttonLink: socialLinks.discord,
+  },
+  {
+    icon: Lightbulb,
+    title: "Mindset & Growth",
+    description: "Guides about discipline, focus, and creative psychology — the mind behind the edit.",
+    buttonText: "Read Guides",
+    buttonLink: socialLinks.discord,
+  },
+  {
+    icon: Users,
+    title: "Community Tools",
+    description: "Access Discord job lists, collaboration channels, and editor challenges.",
+    buttonText: "Join the System",
+    buttonLink: socialLinks.discord,
   },
 ];
 
 export default function Resources() {
+  const [hideHeroText, setHideHeroText] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      setHideHeroText(scrollPosition > 200);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <div className="min-h-screen -mt-16">
-      {/* Hero Section with Background Photo */}
-      <section className="relative h-[60vh] flex items-center justify-center px-4">
+      {/* Hero Section - Full Screen with Artistic Background */}
+      <section className="relative h-screen flex items-center justify-center px-4 pt-20 pb-20 overflow-hidden">
+        {/* Background Image */}
         <div 
           className="absolute inset-0"
           style={{
-            backgroundImage: `url(${galleryHero})`,
+            backgroundImage: `url(${resourcesBg})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/92 to-black" />
         
-        <div className="relative z-10 text-center max-w-4xl mx-auto">
+        {/* Black Filter Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/75 to-black/80" />
+        
+        {/* Bottom Fade to Black */}
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
+        
+        {/* Golden radial glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
+        
+        {!hideHeroText && (
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
+          {/* Main Title */}
           <h1 
-            className="text-5xl sm:text-6xl md:text-7xl font-bold text-primary mb-4"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none"
+            style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-resources-title"
           >
-            Resources
+            RESOURCES
           </h1>
-          <p className="text-lg sm:text-xl text-foreground/80 italic" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Tools for mastery
+
+          {/* Subtitle */}
+          <p 
+            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="text-resources-subtitle"
+          >
+            Tools and knowledge for the modern creator.
           </p>
         </div>
+        )}
       </section>
 
-      {/* Content Section */}
-      <div className="bg-black py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-
-        {/* Resources Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {resources.map((resource, index) => (
-            <div 
-              key={index}
-              className="bg-card/40 border border-border/40 rounded-md p-8 hover-elevate transition-all duration-300"
-              data-testid={`resource-${index}`}
+      {/* Content Section - Black Background */}
+      <section className="py-20 px-4 bg-black">
+        <div className="max-w-5xl mx-auto space-y-20">
+          
+          {/* Intro Paragraph */}
+          <div className="max-w-4xl mx-auto">
+            <p 
+              className="text-lg md:text-xl leading-relaxed text-foreground/85 text-center"
+              data-testid="text-intro"
             >
-              <div className="flex items-start gap-4 mb-6">
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center">
-                  <resource.icon className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-foreground mb-2">{resource.title}</h3>
-                  <p className="text-muted-foreground">{resource.description}</p>
-                </div>
-              </div>
-              <ul className="space-y-2 ml-16">
-                {resource.items.map((item, i) => (
-                  <li key={i} className="text-foreground/80 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+              In Curators, we believe creativity grows when shared.
+              This page is a living library — a place for editors to learn, explore, and elevate their craft.
+              From editing packs to mindset guides, everything here is designed to help you create with clarity and discipline.
+            </p>
+          </div>
 
-        {/* Coming Soon Notice */}
-        <div className="text-center bg-gradient-to-b from-primary/10 to-transparent border border-primary/30 rounded-md p-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-            More Resources Coming Soon
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            We're constantly adding new tutorials, guides, and tools to help you grow as an editor. 
-            Join our Discord to get notified when new resources are available.
-          </p>
+          {/* Resource Category Grid */}
+          <div>
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-12"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-toolkit-heading"
+            >
+              Explore Our Creative Toolkit
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {resourceCategories.map((category, index) => (
+                <div 
+                  key={index}
+                  className="text-center p-8 space-y-4 hover-elevate transition-all duration-300"
+                  data-testid={`category-${index}`}
+                >
+                  <div className="flex justify-center mb-4">
+                    <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center">
+                      <category.icon className="w-8 h-8 text-primary" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-bold text-foreground">
+                    {category.title}
+                  </h3>
+                  <p className="text-base text-muted-foreground leading-relaxed">
+                    {category.description}
+                  </p>
+                  <div className="pt-4">
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="default"
+                      className="bg-background/20 backdrop-blur-sm border-primary/40 hover:border-primary/60"
+                    >
+                      <a href={category.buttonLink} target="_blank" rel="noopener noreferrer">
+                        {category.buttonText}
+                        <ExternalLink className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Featured Resource Block */}
+          <div>
+            {/* Golden Divider */}
+            <div className="flex justify-center mb-12">
+              <div className="w-24 h-0.5 bg-primary/40" />
+            </div>
+
+            <h2 
+              className="text-3xl md:text-4xl font-bold text-center text-primary mb-8"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-starter-heading"
+            >
+              Editor's Starter Pack
+            </h2>
+            <p className="text-lg leading-relaxed text-foreground/85 text-center max-w-3xl mx-auto mb-8">
+              A curated collection of essential tools for every Curator — from LUTs and fonts to motion assets.
+              Available exclusively for registered members.
+            </p>
+            <div className="flex justify-center">
+              <Button
+                asChild
+                size="lg"
+                className="text-base px-10 py-6"
+                data-testid="button-download-pack"
+              >
+                <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+                  Download Starter Pack
+                  <Download className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          {/* Stats Block */}
+          <div>
+            {/* Golden Divider */}
+            <div className="flex justify-center mb-12">
+              <div className="w-24 h-0.5 bg-primary/40" />
+            </div>
+
+            <div className="text-center space-y-6">
+              <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 text-lg md:text-xl font-semibold">
+                <span className="text-primary" data-testid="stat-packs">100+ Shared Editing Packs</span>
+                <span className="text-muted-foreground">|</span>
+                <span className="text-primary" data-testid="stat-tutorials">30+ Tutorials</span>
+                <span className="text-muted-foreground">|</span>
+                <span className="text-primary" data-testid="stat-challenges">5+ Ongoing Challenges</span>
+              </div>
+              <p className="text-base text-muted-foreground italic">
+                Every resource is tested, crafted, and shared by real editors.
+              </p>
+            </div>
+          </div>
+
+          {/* Golden Divider */}
+          <div className="flex justify-center">
+            <div className="w-24 h-0.5 bg-primary/40" />
+          </div>
+
+          {/* CTA Block */}
+          <div className="text-center space-y-8">
+            <p 
+              className="text-xl md:text-2xl text-foreground/90 italic"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+              data-testid="text-cta"
+            >
+              Create smarter. Learn faster. Edit beyond tools.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button
+                asChild
+                size="lg"
+                className="text-base px-10 py-6"
+                data-testid="button-explore-all"
+              >
+                <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+                  Explore All
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+              
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="text-base px-10 py-6 bg-background/20 backdrop-blur-sm border-primary/40 hover:border-primary/60"
+                data-testid="button-join-curators"
+              >
+                <a href={socialLinks.discord} target="_blank" rel="noopener noreferrer">
+                  Join Curators
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+          </div>
         </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
