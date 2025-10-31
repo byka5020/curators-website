@@ -42,16 +42,16 @@ export default function Home() {
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
           {/* Main Title - Smaller */}
           <h1 
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-primary tracking-tight leading-none"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none"
             style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-hero-title"
           >
             CURATORS
           </h1>
 
-          {/* Slogan - Moved closer */}
+          {/* Slogan - Smaller */}
           <p 
-            className="text-xl sm:text-2xl md:text-3xl text-foreground/90 font-light italic"
+            className="text-base sm:text-lg md:text-xl text-foreground/90 font-light italic"
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-slogan"
           >
