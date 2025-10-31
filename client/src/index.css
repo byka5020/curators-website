@@ -345,8 +345,8 @@
   }
   @media (min-width: 768px) {
     .hero-bg-home {
-      background-size: 130%; /* ADJUST: Zoom level (100%=normal, 130%=zoomed) */
-      background-position: 65% 32%; /* ADJUST: left% top% */
+      background-size: 115%; /* ADJUST: Zoom level (100%=normal, 130%=zoomed) */
+      background-position: 90% 32%; /* ADJUST: left% top% */
     }
   }
 
@@ -357,8 +357,8 @@
   }
   @media (min-width: 768px) {
     .hero-bg-about {
-      background-size: 115%; /* ADJUST: Zoom level */
-      background-position: 50% 50%; /* ADJUST: left% top% (center) */
+      background-size: 125%; /* ADJUST: Zoom level */
+      background-position: 30% 25%; /* ADJUST: left% top% (center) */
     }
   }
 
