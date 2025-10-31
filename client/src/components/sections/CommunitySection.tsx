@@ -45,7 +45,8 @@ export function CommunitySection({ sectionRef }: CommunitySectionProps) {
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16 md:mb-24">
           <h2 
-            className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6"
+            className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6"
+            style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-community-title"
           >
             Join the Movement
@@ -80,7 +81,7 @@ export function CommunitySection({ sectionRef }: CommunitySectionProps) {
           ))}
         </div>
 
-        {/* CTA - Normal size button */}
+        {/* CTA */}
         <div className="text-center">
           <Button
             asChild

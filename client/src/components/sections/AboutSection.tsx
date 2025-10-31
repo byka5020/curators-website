@@ -20,7 +20,8 @@ export function AboutSection({ sectionRef }: AboutSectionProps) {
         </div>
 
         <h2 
-          className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-8"
+          className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-8"
+          style={{ fontFamily: 'Playfair Display, serif' }}
           data-testid="text-about-title"
         >
           Our Mission
@@ -39,7 +40,8 @@ export function AboutSection({ sectionRef }: AboutSectionProps) {
           </p>
 
           <blockquote 
-            className="border-l-4 border-primary/40 pl-6 my-10 text-2xl md:text-3xl italic text-muted-foreground"
+            className="border-l-4 border-primary/40 pl-6 my-10 text-2xl md:text-3xl font-serif italic text-muted-foreground"
+            style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-about-quote"
           >
             "Edit mind, not video."

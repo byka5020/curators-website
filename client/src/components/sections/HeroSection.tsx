@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import galleryHero from "@assets/501a3423af1aef06a5542c8cc008949d_1761566269222.jpg";
 
 interface HeroSectionProps {
   scrollY: number;
@@ -9,37 +10,51 @@ interface HeroSectionProps {
 export function HeroSection({ scrollY, onChampionshipClick }: HeroSectionProps) {
   return (
     <section className="relative min-h-screen flex items-center justify-center px-4 py-20 z-10">
-      {/* Clean gradient background instead of photo */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-black/95 to-black" />
-      
-      {/* Subtle golden glow */}
+      {/* Artistic Gallery Photo Background */}
       <div 
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none"
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `url(${galleryHero})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          transform: `translateY(${scrollY * 0.2}px)`,
+        }}
+      />
+      
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-black/75 pointer-events-none" />
+      
+      {/* Golden radial glow for elegance */}
+      <div 
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/15 via-transparent to-transparent pointer-events-none"
         style={{ transform: `translateY(${scrollY * 0.3}px)` }}
       />
       
       <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8 hero-content">
-        {/* Main Title - Golden */}
+        {/* Main Title - Golden - Artistic Font */}
         <h1 
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-primary tracking-tight leading-none hero-title mb-8"
-          style={{ textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
+          className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-primary tracking-tight leading-none hero-title mb-8"
+          style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
           data-testid="text-hero-title"
         >
           CURATORS
         </h1>
 
-        {/* Slogan */}
+        {/* Slogan - Artistic Font */}
         <p 
-          className="text-2xl sm:text-3xl md:text-4xl text-foreground/90 font-light italic hero-slogan"
+          className="font-serif text-2xl sm:text-3xl md:text-4xl text-foreground/90 font-light italic hero-slogan"
+          style={{ fontFamily: 'Playfair Display, serif' }}
           data-testid="text-slogan"
         >
           Edit mind, not video.
         </p>
 
-        {/* Van Gogh Quote */}
+        {/* Van Gogh Quote - Artistic Font */}
         <blockquote className="max-w-3xl mx-auto pt-6 hero-quote">
           <p 
             className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-light italic leading-relaxed"
+            style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-quote"
           >
             "We dream our paint and we paint our dream."
@@ -49,9 +64,9 @@ export function HeroSection({ scrollY, onChampionshipClick }: HeroSectionProps) 
           </footer>
         </blockquote>
 
-        {/* CTA Buttons - Smaller size */}
+        {/* CTA Buttons - Same font for both, smaller size */}
         <div className="pt-8 hero-button flex flex-wrap items-center justify-center gap-4">
-          {/* Championship Button - Normal size */}
+          {/* Championship Button */}
           <Button
             size="default"
             onClick={onChampionshipClick}
@@ -62,7 +77,7 @@ export function HeroSection({ scrollY, onChampionshipClick }: HeroSectionProps) 
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
 
-          {/* JOIN COMMUNITY Button - Normal size */}
+          {/* JOIN COMMUNITY Button - Same font as Championship */}
           <Button
             asChild
             size="default"
