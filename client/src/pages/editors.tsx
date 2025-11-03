@@ -141,16 +141,32 @@ export default function Editors() {
                       }`}
                       data-testid={`editor-${editor.id}`}
                     >
-                  {/* Image Placeholder */}
+                  {/* Video or Image Placeholder */}
                   <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
-                    <div className="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center">
-                      <div className="text-center p-8">
-                        <div className="text-6xl mb-4">🎬</div>
-                        <p className="text-muted-foreground text-sm">
-                          {editor.name}
-                        </p>
+                    {editor.youtubeLink ? (
+                      <div className="aspect-square border border-primary/30 overflow-hidden bg-black">
+                        <iframe
+                          className="w-full h-full"
+                          src={`https://www.youtube.com/embed/${editor.youtubeLink.includes('youtu.be') 
+                            ? editor.youtubeLink.split('youtu.be/')[1].split('?')[0]
+                            : editor.youtubeLink.split('v=')[1]?.split('&')[0]
+                          }`}
+                          title={`${editor.name} - Video Showcase`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          data-testid={`video-${editor.id}`}
+                        />
                       </div>
-                    </div>
+                    ) : (
+                      <div className="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center">
+                        <div className="text-center p-8">
+                          <div className="text-6xl mb-4">🎬</div>
+                          <p className="text-muted-foreground text-sm">
+                            {editor.name}
+                          </p>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Text Content */}
@@ -176,20 +192,6 @@ export default function Editors() {
                       <p className="text-base leading-relaxed text-foreground/85">
                         {editor.bio}
                       </p>
-                      
-                      {editor.youtubeLink && (
-                        <Button
-                          asChild
-                          variant="outline"
-                          className="text-sm px-4 py-2 bg-background/20 backdrop-blur-sm border-primary/40 hover:border-primary/60"
-                          data-testid={`button-youtube-${editor.id}`}
-                        >
-                          <a href={editor.youtubeLink} target="_blank" rel="noopener noreferrer">
-                            Watch on YouTube
-                            <ExternalLink className="ml-2 h-4 w-4" />
-                          </a>
-                        </Button>
-                      )}
                     </div>
                   </div>
                     </div>
