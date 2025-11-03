@@ -181,8 +181,8 @@ export default function Editors() {
                       }`}
                       data-testid={`editor-${editor.id}`}
                     >
-                  {/* Video or Image Placeholder */}
-                  <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
+                      {/* Video or Image Placeholder */}
+                      <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
                     {editor.youtubeLink ? (
                       <div className="p-3 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/30 relative">
                         {/* Inner golden accent frame */}
@@ -256,10 +256,10 @@ export default function Editors() {
                         </div>
                       </div>
                     )}
-                  </div>
+                      </div>
 
-                  {/* Text Content */}
-                  <div className={editor.imagePosition === 'left' ? 'md:order-2' : 'md:order-1'}>
+                      {/* Text Content */}
+                      <div className={editor.imagePosition === 'left' ? 'md:order-2' : 'md:order-1'}>
                     <div className="space-y-4">
                       <div>
                         <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
@@ -282,7 +282,7 @@ export default function Editors() {
                         {editor.bio}
                       </p>
                     </div>
-                  </div>
+                      </div>
                     </div>
                   </AnimatedSection>
                 ))}
