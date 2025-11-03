@@ -176,6 +176,20 @@ export default function Editors() {
                       <p className="text-base leading-relaxed text-foreground/85">
                         {editor.bio}
                       </p>
+                      
+                      {editor.youtubeLink && (
+                        <Button
+                          asChild
+                          variant="outline"
+                          className="text-sm px-4 py-2 bg-background/20 backdrop-blur-sm border-primary/40 hover:border-primary/60"
+                          data-testid={`button-youtube-${editor.id}`}
+                        >
+                          <a href={editor.youtubeLink} target="_blank" rel="noopener noreferrer">
+                            Watch on YouTube
+                            <ExternalLink className="ml-2 h-4 w-4" />
+                          </a>
+                        </Button>
+                      )}
                     </div>
                   </div>
                     </div>
