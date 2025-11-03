@@ -183,105 +183,105 @@ export default function Editors() {
                     >
                       {/* Video or Image Placeholder */}
                       <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
-                    {editor.youtubeLink ? (
-                      <div className="p-3 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/30 relative">
-                        {/* Inner golden accent frame */}
-                        <div className="absolute inset-2 border border-primary/20 pointer-events-none" />
-                        
-                        {/* Video container */}
-                        <div className="aspect-video border-2 border-primary/40 overflow-hidden bg-black relative">
-                          <iframe
-                            className="w-full h-full"
-                            src={`https://www.youtube.com/embed/${editor.youtubeLink.includes('youtu.be') 
-                              ? editor.youtubeLink.split('youtu.be/')[1].split('?')[0]
-                              : editor.youtubeLink.split('v=')[1]?.split('&')[0]
-                            }`}
-                            title={`${editor.name} - Video Showcase`}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                            data-testid={`video-${editor.id}`}
-                          />
-                        </div>
-                      </div>
-                    ) : editor.instagramLink ? (
-                      <div className="border border-primary/30 overflow-hidden bg-black flex items-center justify-center min-h-[400px]">
-                        <blockquote 
-                          className="instagram-media" 
-                          data-instgrm-permalink={editor.instagramLink}
-                          data-instgrm-version="14"
-                          style={{ 
-                            background: '#000',
-                            border: 0,
-                            borderRadius: 0,
-                            boxShadow: 'none',
-                            margin: '0 auto',
-                            maxWidth: '540px',
-                            minWidth: '326px',
-                            padding: 0,
-                            width: 'calc(100% - 2px)'
-                          }}
-                          data-testid={`instagram-${editor.id}`}
-                        />
-                      </div>
-                    ) : editor.tiktokLink ? (
-                      <div className="aspect-[9/16] max-w-[325px] mx-auto border border-primary/30 overflow-hidden bg-black">
-                        <blockquote 
-                          className="tiktok-embed" 
-                          cite={editor.tiktokLink}
-                          data-video-id={editor.tiktokLink.split('/').pop()?.split('?')[0]}
-                          style={{ 
-                            maxWidth: '325px',
-                            minWidth: '325px'
-                          }}
-                          data-testid={`tiktok-${editor.id}`}
-                        >
-                          <section>
-                            <a 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              href={editor.tiktokLink}
+                        {editor.youtubeLink ? (
+                          <div className="p-3 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/30 relative">
+                            {/* Inner golden accent frame */}
+                            <div className="absolute inset-2 border border-primary/20 pointer-events-none" />
+                            
+                            {/* Video container */}
+                            <div className="aspect-video border-2 border-primary/40 overflow-hidden bg-black relative">
+                              <iframe
+                                className="w-full h-full"
+                                src={`https://www.youtube.com/embed/${editor.youtubeLink.includes('youtu.be') 
+                                  ? editor.youtubeLink.split('youtu.be/')[1].split('?')[0]
+                                  : editor.youtubeLink.split('v=')[1]?.split('&')[0]
+                                }`}
+                                title={`${editor.name} - Video Showcase`}
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                                data-testid={`video-${editor.id}`}
+                              />
+                            </div>
+                          </div>
+                        ) : editor.instagramLink ? (
+                          <div className="border border-primary/30 overflow-hidden bg-black flex items-center justify-center min-h-[400px]">
+                            <blockquote 
+                              className="instagram-media" 
+                              data-instgrm-permalink={editor.instagramLink}
+                              data-instgrm-version="14"
+                              style={{ 
+                                background: '#000',
+                                border: 0,
+                                borderRadius: 0,
+                                boxShadow: 'none',
+                                margin: '0 auto',
+                                maxWidth: '540px',
+                                minWidth: '326px',
+                                padding: 0,
+                                width: 'calc(100% - 2px)'
+                              }}
+                              data-testid={`instagram-${editor.id}`}
+                            />
+                          </div>
+                        ) : editor.tiktokLink ? (
+                          <div className="aspect-[9/16] max-w-[325px] mx-auto border border-primary/30 overflow-hidden bg-black">
+                            <blockquote 
+                              className="tiktok-embed" 
+                              cite={editor.tiktokLink}
+                              data-video-id={editor.tiktokLink.split('/').pop()?.split('?')[0]}
+                              style={{ 
+                                maxWidth: '325px',
+                                minWidth: '325px'
+                              }}
+                              data-testid={`tiktok-${editor.id}`}
                             >
-                              View on TikTok
-                            </a>
-                          </section>
-                        </blockquote>
-                      </div>
-                    ) : (
-                      <div className="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center">
-                        <div className="text-center p-8">
-                          <div className="text-6xl mb-4">🎬</div>
-                          <p className="text-muted-foreground text-sm">
-                            {editor.name}
-                          </p>
-                        </div>
-                      </div>
-                    )}
+                              <section>
+                                <a 
+                                  target="_blank" 
+                                  rel="noopener noreferrer"
+                                  href={editor.tiktokLink}
+                                >
+                                  View on TikTok
+                                </a>
+                              </section>
+                            </blockquote>
+                          </div>
+                        ) : (
+                          <div className="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center">
+                            <div className="text-center p-8">
+                              <div className="text-6xl mb-4">🎬</div>
+                              <p className="text-muted-foreground text-sm">
+                                {editor.name}
+                              </p>
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       {/* Text Content */}
                       <div className={editor.imagePosition === 'left' ? 'md:order-2' : 'md:order-1'}>
-                    <div className="space-y-4">
-                      <div>
-                        <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                          {editor.name}
-                        </h3>
-                        <div className="inline-block px-4 py-1 border border-primary/30 bg-primary/5 relative">
-                          <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
-                          <span className="text-xs font-medium text-primary uppercase tracking-wide ml-2">{editor.level}</span>
+                        <div className="space-y-4">
+                          <div>
+                            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+                              {editor.name}
+                            </h3>
+                            <div className="inline-block px-4 py-1 border border-primary/30 bg-primary/5 relative">
+                              <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
+                              <span className="text-xs font-medium text-primary uppercase tracking-wide ml-2">{editor.level}</span>
+                            </div>
+                          </div>
+                          
+                          <blockquote 
+                            className="text-lg md:text-xl italic text-primary/90 border-l-2 border-primary/40 pl-4"
+                            style={{ fontFamily: 'Playfair Display, serif' }}
+                          >
+                            "{editor.quote}"
+                          </blockquote>
+                          
+                          <p className="text-base leading-relaxed text-foreground/85">
+                            {editor.bio}
+                          </p>
                         </div>
-                      </div>
-                      
-                      <blockquote 
-                        className="text-lg md:text-xl italic text-primary/90 border-l-2 border-primary/40 pl-4"
-                        style={{ fontFamily: 'Playfair Display, serif' }}
-                      >
-                        "{editor.quote}"
-                      </blockquote>
-                      
-                      <p className="text-base leading-relaxed text-foreground/85">
-                        {editor.bio}
-                      </p>
-                    </div>
                       </div>
                     </div>
                   </AnimatedSection>
