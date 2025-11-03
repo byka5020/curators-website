@@ -21,7 +21,7 @@ const rounds = [
   {
     number: "3",
     name: "Final Masterpiece",
-    description: "Top 20 editors deliver their final version — judged for originality, flow, and audience impact.",
+    description: "Top editors deliver their final version — judged for originality, flow, and audience impact.",
   },
 ];
 
@@ -292,7 +292,7 @@ export default function Championship() {
                 style={{ fontFamily: 'Playfair Display, serif' }}
                 data-testid="text-cta"
               >
-                Join the movement. Create your edit. Inspire a generation.
+                Join the movement. Inspire a generation.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
