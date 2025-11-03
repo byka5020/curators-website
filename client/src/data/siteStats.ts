@@ -36,10 +36,10 @@ export const socialLinks = {
 
 export const menuItems = [
   { label: "Home", path: "/" },
+  { label: "Editors", path: "/editors" },
   { label: "About", path: "/about" },
   { label: "Community", path: "/community" },
   { label: "Championship", path: "/championship" },
-  { label: "Editors", path: "/editors" },
   { label: "Resources", path: "/resources" },
   { label: "Contact", path: "/contact" },
 ];
