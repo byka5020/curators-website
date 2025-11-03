@@ -184,18 +184,24 @@ export default function Editors() {
                   {/* Video or Image Placeholder */}
                   <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
                     {editor.youtubeLink ? (
-                      <div className="aspect-video border border-primary/30 overflow-hidden bg-black">
-                        <iframe
-                          className="w-full h-full"
-                          src={`https://www.youtube.com/embed/${editor.youtubeLink.includes('youtu.be') 
-                            ? editor.youtubeLink.split('youtu.be/')[1].split('?')[0]
-                            : editor.youtubeLink.split('v=')[1]?.split('&')[0]
-                          }`}
-                          title={`${editor.name} - Video Showcase`}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          data-testid={`video-${editor.id}`}
-                        />
+                      <div className="p-3 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/30 relative">
+                        {/* Inner golden accent frame */}
+                        <div className="absolute inset-2 border border-primary/20 pointer-events-none" />
+                        
+                        {/* Video container */}
+                        <div className="aspect-video border-2 border-primary/40 overflow-hidden bg-black relative">
+                          <iframe
+                            className="w-full h-full"
+                            src={`https://www.youtube.com/embed/${editor.youtubeLink.includes('youtu.be') 
+                              ? editor.youtubeLink.split('youtu.be/')[1].split('?')[0]
+                              : editor.youtubeLink.split('v=')[1]?.split('&')[0]
+                            }`}
+                            title={`${editor.name} - Video Showcase`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            data-testid={`video-${editor.id}`}
+                          />
+                        </div>
                       </div>
                     ) : editor.instagramLink ? (
                       <div className="border border-primary/30 overflow-hidden bg-black flex items-center justify-center min-h-[400px]">
