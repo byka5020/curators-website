@@ -409,4 +409,16 @@
       background-position: 0% 14%; /* ADJUST: left% top% */
     }
   }
+
+  /* CONTACT PAGE */
+  .hero-bg-contact {
+    background-size: cover;
+    background-position: center;
+  }
+  @media (min-width: 768px) {
+    .hero-bg-contact {
+      background-size: cover; /* ADJUST: Zoom level */
+      background-position: center; /* ADJUST: left% top% */
+    }
+  }
 }
