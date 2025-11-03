@@ -47,7 +47,7 @@ export default function Contact() {
         />
         
         {/* Dark gradient overlay - lighter for better visibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/65 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/45 to-black/50" />
         
         {/* Bottom fade to black */}
         <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
