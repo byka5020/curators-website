@@ -33,27 +33,32 @@ export default function Contact() {
   return (
     <div className="min-h-screen -mt-16">
       {/* Hero Section with Blade Runner Background */}
-      <section className="relative h-screen flex items-center justify-center px-4">
+      <section className="relative h-screen flex items-center justify-center px-4 overflow-hidden">
         <motion.div 
-          className="absolute inset-0 hero-bg-contact"
+          className="absolute inset-0"
           initial={{ scale: 1.1 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2, ease: [0.25, 0.4, 0.25, 1] }}
-          style={{
-            backgroundImage: `url(${galleryHero})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
+        >
+          {/* Background Image */}
+          <div 
+            className="absolute inset-0 hero-bg-contact"
+            style={{
+              backgroundImage: `url(${galleryHero})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }}
+          />
+          
+          {/* Dark gradient overlay - moves with animation */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/65 to-black/70" />
+          
+          {/* Golden radial glow */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
+        </motion.div>
         
-        {/* Dark gradient overlay - lighter for better visibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/45 to-black/50" />
-        
-        {/* Bottom fade to black */}
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
-        
-        {/* Golden radial glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
+        {/* Bottom fade to black - stays static */}
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none z-[5]" />
         
         <div className="relative z-10 text-center max-w-4xl mx-auto space-y-3">
           <motion.h1 
