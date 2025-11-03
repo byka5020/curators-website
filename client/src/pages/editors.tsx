@@ -144,7 +144,7 @@ export default function Editors() {
                   {/* Video or Image Placeholder */}
                   <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
                     {editor.youtubeLink ? (
-                      <div className="aspect-square border border-primary/30 overflow-hidden bg-black">
+                      <div className="aspect-video border border-primary/30 overflow-hidden bg-black">
                         <iframe
                           className="w-full h-full"
                           src={`https://www.youtube.com/embed/${editor.youtubeLink.includes('youtu.be') 
