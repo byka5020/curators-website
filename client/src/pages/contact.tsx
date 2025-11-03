@@ -46,19 +46,22 @@ export default function Contact() {
           }}
         />
         
-        {/* Dark gradient overlay for cinematic depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/90 to-black" />
+        {/* Dark gradient overlay - lighter for better visibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/65 to-black/70" />
         
         {/* Bottom fade to black */}
         <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
         
-        <div className="relative z-10 text-center max-w-4xl mx-auto space-y-4">
+        {/* Golden radial glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
+        
+        <div className="relative z-10 text-center max-w-4xl mx-auto space-y-3">
           <motion.h1 
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary mb-6"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-none"
+            style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 40px rgba(212, 175, 55, 0.3)' }}
             data-testid="text-contact-title"
           >
             CONTACT
@@ -68,7 +71,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
-            className="text-base sm:text-lg text-foreground/85 italic" 
+            className="text-sm sm:text-base md:text-lg text-foreground/90 font-light italic" 
             style={{ fontFamily: 'Playfair Display, serif' }}
             data-testid="text-contact-subtitle"
           >

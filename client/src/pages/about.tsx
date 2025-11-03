@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { ScrollIndicator } from "@/components/ScrollIndicator";
-import aboutBg from "@assets/080b08993f3906a2be20cb0ca839adea_1761910033154.jpg";
+import aboutBg from "@assets/122923a872a38e32921b4d4eeeece9b2_1762151893129.jpg";
 
 export default function About() {
   const [hideHeroText, setHideHeroText] = useState(false);
