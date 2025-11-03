@@ -357,8 +357,8 @@
   }
   @media (min-width: 768px) {
     .hero-bg-about {
-      background-size: 125%; /* ADJUST: Zoom level */
-      background-position: 30% 25%; /* ADJUST: left% top% (center) */
+      background-size: 100%; /* ADJUST: Zoom level */
+      background-position: 30% 10%; /* ADJUST: left% top% (center) */
     }
   }
 

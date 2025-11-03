@@ -68,7 +68,7 @@ export default function Resources() {
         />
         
         {/* Black Filter Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/75 to-black/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/45 to-black/50" />
         
         {/* Bottom Fade to Black */}
         <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent to-black pointer-events-none" />
