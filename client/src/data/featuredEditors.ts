@@ -19,4 +19,13 @@ export const featuredEditors = [
     instagramLink: "https://www.instagram.com/p/DJHQAARz_re/",
     imagePosition: "left" as const,
   },
+  {
+    id: 3,
+    name: "KAYTÖ",
+    level: "Professional",
+    quote: "Every stream is a canvas, every project is a masterpiece.",
+    bio: "KAYTÖ (@kaytoeditz) is a professional video editor and content creator who brings energy to every frame. With 929 TikTok followers and 15.5K likes, he combines streaming expertise with high-quality editing across multiple platforms including Kick. His work spans diverse projects from dynamic edits to live content production.",
+    tiktokLink: "https://vt.tiktok.com/ZSyB7gfqc/",
+    imagePosition: "right" as const,
+  },
 ];

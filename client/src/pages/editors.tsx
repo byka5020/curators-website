@@ -23,28 +23,40 @@ export default function Editors() {
 
   // Load and process Instagram embeds
   useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://www.instagram.com/embed.js';
-    script.async = true;
-    script.onload = () => {
-      // Process Instagram embeds after script loads
+    const igScript = document.createElement('script');
+    igScript.src = 'https://www.instagram.com/embed.js';
+    igScript.async = true;
+    igScript.onload = () => {
       if ((window as any).instgrm) {
         (window as any).instgrm.Embeds.process();
       }
     };
-    document.body.appendChild(script);
+    document.body.appendChild(igScript);
     
-    // Also reprocess if embeds are already loaded
-    const timer = setTimeout(() => {
+    const igTimer = setTimeout(() => {
       if ((window as any).instgrm) {
         (window as any).instgrm.Embeds.process();
       }
     }, 1000);
     
     return () => {
-      clearTimeout(timer);
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
+      clearTimeout(igTimer);
+      if (document.body.contains(igScript)) {
+        document.body.removeChild(igScript);
+      }
+    };
+  }, []);
+
+  // Load and process TikTok embeds
+  useEffect(() => {
+    const ttScript = document.createElement('script');
+    ttScript.src = 'https://www.tiktok.com/embed.js';
+    ttScript.async = true;
+    document.body.appendChild(ttScript);
+    
+    return () => {
+      if (document.body.contains(ttScript)) {
+        document.body.removeChild(ttScript);
       }
     };
   }, []);
@@ -204,6 +216,29 @@ export default function Editors() {
                           }}
                           data-testid={`instagram-${editor.id}`}
                         />
+                      </div>
+                    ) : editor.tiktokLink ? (
+                      <div className="aspect-[9/16] max-w-[325px] mx-auto border border-primary/30 overflow-hidden bg-black">
+                        <blockquote 
+                          className="tiktok-embed" 
+                          cite={editor.tiktokLink}
+                          data-video-id={editor.tiktokLink.split('/').pop()?.split('?')[0]}
+                          style={{ 
+                            maxWidth: '325px',
+                            minWidth: '325px'
+                          }}
+                          data-testid={`tiktok-${editor.id}`}
+                        >
+                          <section>
+                            <a 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              href={editor.tiktokLink}
+                            >
+                              View on TikTok
+                            </a>
+                          </section>
+                        </blockquote>
                       </div>
                     ) : (
                       <div className="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center">
