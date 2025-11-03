@@ -16,7 +16,7 @@ export const featuredEditors = [
     level: "Artist",
     quote: "Let's play with creativity — words, visuals, and everything in between.",
     bio: "Naba (@naba_enoo) is a passionate visual storyteller who blends words and imagery into captivating edits. With 202+ creative posts and 2.3K Instagram followers, his work showcases artistic vision through cinematic reels, motion graphics, and experimental visual narratives that push creative boundaries.",
-    instagramLink: "https://www.instagram.com/reel/DJHQAARz_re/",
+    instagramLink: "https://www.instagram.com/p/DJHQAARz_re/",
     imagePosition: "left" as const,
   },
 ];

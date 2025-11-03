@@ -21,15 +21,31 @@ export default function Editors() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Load Instagram embed script
+  // Load and process Instagram embeds
   useEffect(() => {
     const script = document.createElement('script');
-    script.src = '//www.instagram.com/embed.js';
+    script.src = 'https://www.instagram.com/embed.js';
     script.async = true;
+    script.onload = () => {
+      // Process Instagram embeds after script loads
+      if ((window as any).instgrm) {
+        (window as any).instgrm.Embeds.process();
+      }
+    };
     document.body.appendChild(script);
     
+    // Also reprocess if embeds are already loaded
+    const timer = setTimeout(() => {
+      if ((window as any).instgrm) {
+        (window as any).instgrm.Embeds.process();
+      }
+    }, 1000);
+    
     return () => {
-      document.body.removeChild(script);
+      clearTimeout(timer);
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
     };
   }, []);
 
