@@ -2,11 +2,142 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, UserPlus } from "lucide-react";
 import { siteStats, socialLinks } from "@/data/siteStats";
 import { featuredEditors } from "@/data/featuredEditors";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { ScrollIndicator } from "@/components/ScrollIndicator";
 import editorsBg from "@assets/0d2a088ef9ae1e3d041598be25e5566f~2_1761912078689.jpg";
+import czSatoruVideo from "@assets/AMV] 4k_1762163316255.mp4";
+
+// Ornate Classical Frame Component with Auto-Play on Scroll
+function OrnateVideoFrame({ videoSrc, editorName, editorId }: { videoSrc: string; editorName: string; editorId: number }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            video.play().then(() => {
+              setIsPlaying(true);
+            }).catch((err) => {
+              console.log('Auto-play blocked:', err);
+            });
+          } else {
+            video.pause();
+            setIsPlaying(false);
+          }
+        });
+      },
+      { threshold: [0.5] }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className="ornate-frame-container">
+      {/* Outermost Frame Layer - Bronze/Brown Gradient Background */}
+      <div 
+        className="p-4 md:p-6 relative"
+        style={{
+          background: 'linear-gradient(135deg, #8B4513 0%, #654321 25%, #8B6914 50%, #654321 75%, #8B4513 100%)',
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 215, 0, 0.2)',
+        }}
+      >
+        {/* Ornate Corner Decorations - Top Left & Right */}
+        <div className="absolute top-0 left-0 w-12 h-12 border-l-4 border-t-4 border-primary opacity-60" 
+          style={{ 
+            borderImage: 'linear-gradient(135deg, #D4AF37, #FFD700) 1',
+          }} 
+        />
+        <div className="absolute top-0 right-0 w-12 h-12 border-r-4 border-t-4 border-primary opacity-60"
+          style={{ 
+            borderImage: 'linear-gradient(135deg, #FFD700, #D4AF37) 1',
+          }}
+        />
+        
+        {/* Ornate Corner Decorations - Bottom Left & Right */}
+        <div className="absolute bottom-0 left-0 w-12 h-12 border-l-4 border-b-4 border-primary opacity-60"
+          style={{ 
+            borderImage: 'linear-gradient(135deg, #D4AF37, #FFD700) 1',
+          }}
+        />
+        <div className="absolute bottom-0 right-0 w-12 h-12 border-r-4 border-b-4 border-primary opacity-60"
+          style={{ 
+            borderImage: 'linear-gradient(135deg, #FFD700, #D4AF37) 1',
+          }}
+        />
+
+        {/* Middle Frame Layer - Golden Beaded Border */}
+        <div 
+          className="p-2 relative"
+          style={{
+            background: 'linear-gradient(to bottom, #C9A961, #D4AF37, #C9A961)',
+            boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(255, 215, 0, 0.4)',
+          }}
+        >
+          {/* Beaded pattern simulation with repeating gradient */}
+          <div className="absolute inset-0 opacity-30"
+            style={{
+              backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(255,215,0,0.8) 4px, rgba(255,215,0,0.8) 6px)',
+            }}
+          />
+
+          {/* Inner Shadow Frame */}
+          <div 
+            className="p-1 relative"
+            style={{
+              background: '#2C1810',
+              boxShadow: 'inset 0 0 12px rgba(0, 0, 0, 0.8)',
+            }}
+          >
+            {/* Video Container */}
+            <div className="aspect-video overflow-hidden bg-black relative">
+              <video
+                ref={videoRef}
+                className="w-full h-full object-cover"
+                src={videoSrc}
+                loop
+                muted={false}
+                playsInline
+                data-testid={`video-${editorId}`}
+                style={{ display: 'block' }}
+              />
+              
+              {/* Subtle overlay to enhance frame presence */}
+              <div className="absolute inset-0 pointer-events-none"
+                style={{
+                  boxShadow: 'inset 0 0 40px rgba(0, 0, 0, 0.3)',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Decorative Flourish Elements - Simulated Baroque Style */}
+        <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-20 h-6 bg-gradient-to-b from-primary/60 to-transparent opacity-70" 
+          style={{
+            clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
+          }}
+        />
+        <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-20 h-6 bg-gradient-to-t from-primary/60 to-transparent opacity-70"
+          style={{
+            clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)',
+          }}
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function Editors() {
   const [hideHeroText, setHideHeroText] = useState(false);
@@ -183,27 +314,9 @@ export default function Editors() {
                     >
                       {/* Video or Image Placeholder */}
                       <div className={editor.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'}>
-                        {editor.youtubeLink ? (
-                          <div className="p-3 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/30 relative">
-                            {/* Inner golden accent frame */}
-                            <div className="absolute inset-2 border border-primary/20 pointer-events-none" />
-                            
-                            {/* Video container */}
-                            <div className="aspect-video border-2 border-primary/40 overflow-hidden bg-black relative">
-                              <iframe
-                                className="w-full h-full"
-                                src={`https://www.youtube.com/embed/${editor.youtubeLink.includes('youtu.be') 
-                                  ? editor.youtubeLink.split('youtu.be/')[1].split('?')[0]
-                                  : editor.youtubeLink.split('v=')[1]?.split('&')[0]
-                                }`}
-                                title={`${editor.name} - Video Showcase`}
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                                data-testid={`video-${editor.id}`}
-                              />
-                            </div>
-                          </div>
-                        ) : editor.instagramLink ? (
+                        {(editor as any).videoPath ? (
+                          <OrnateVideoFrame videoSrc={czSatoruVideo} editorName={editor.name} editorId={editor.id} />
+                        ) : (editor as any).instagramLink ? (
                           <div className="border border-primary/30 overflow-hidden bg-black flex items-center justify-center min-h-[400px]">
                             <blockquote 
                               className="instagram-media" 

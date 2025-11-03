@@ -2,11 +2,56 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, ArrowRight, BookOpen, Trophy, Users, Package } from "lucide-react";
 import { Link } from "wouter";
 import { socialLinks, siteStats } from "@/data/siteStats";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { ScrollIndicator } from "@/components/ScrollIndicator";
 import galleryHero from "@assets/e27d6ea8b5bd8f646777eb4d534e62d8_1761899036239.jpg";
+import czSatoruVideo from "@assets/AMV] 4k_1762163316255.mp4";
+
+// Simple Auto-Play Video Component for Home Page
+function AutoPlayVideo({ videoSrc, testId }: { videoSrc: string; testId: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            video.play().catch((err) => {
+              console.log('Auto-play blocked:', err);
+            });
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: [0.5] }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      className="w-full h-full object-cover"
+      src={videoSrc}
+      loop
+      muted={false}
+      playsInline
+      data-testid={testId}
+      style={{ display: 'block' }}
+    />
+  );
+}
 
 export default function Home() {
   const [hideHeroText, setHideHeroText] = useState(false);
@@ -151,14 +196,7 @@ export default function Home() {
                 {/* Video Showcase */}
                 <div className="order-2 md:order-1">
                   <div className="aspect-video border border-primary/30 overflow-hidden bg-black">
-                    <iframe
-                      className="w-full h-full"
-                      src="https://www.youtube.com/embed/tLPAJusgP20"
-                      title="CZ Satoru - Video Showcase"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      data-testid="featured-video-home"
-                    />
+                    <AutoPlayVideo videoSrc={czSatoruVideo} testId="featured-video-home" />
                   </div>
                 </div>
 

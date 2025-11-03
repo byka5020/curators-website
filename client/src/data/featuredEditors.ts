@@ -7,7 +7,7 @@ export const featuredEditors = [
     level: "Curator",
     quote: "Every frame tells a story — anime, vlogs, or cinema.",
     bio: "CZ Satoru (@czsatoruaep) is a multi-talented video editor specializing in anime edits, vlogs, subtitles, and 3D motion. With nearly 2K YouTube subscribers and 93+ creative videos, his dynamic style blends fast-paced cuts, smooth transitions, and immersive storytelling that captivates audiences across platforms.",
-    youtubeLink: "https://youtu.be/tLPAJusgP20?si=vTKsAa0OTcvoaDuv",
+    videoPath: "AMV] 4k_1762163316255.mp4",
     imagePosition: "right" as const,
   },
   {
