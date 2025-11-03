@@ -136,17 +136,60 @@ export default function Home() {
 
           {/* The Artists Behind the Cut */}
           <AnimatedSection>
-            <div className="max-w-4xl mx-auto text-center space-y-6">
+            <div>
               <div className="flex justify-center mb-8">
                 <div className="w-24 h-0.5 bg-primary/40" />
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary" style={{ fontFamily: 'Playfair Display, serif' }}>
+              <h2 className="text-2xl md:text-3xl font-bold text-center text-primary mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
                 The Artists Behind the Cut
               </h2>
-              <p className="text-base leading-normal text-foreground/85">
+              <p className="text-base text-center text-foreground/85 mb-12 max-w-3xl mx-auto">
                 In Curators, editors are not just technicians — they are storytellers, craftsmen, and digital artists. Each frame they create carries rhythm, emotion, and meaning.
               </p>
-              <div className="pt-4">
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto mb-8">
+                {/* Video Showcase */}
+                <div className="order-2 md:order-1">
+                  <div className="aspect-video border border-primary/30 overflow-hidden bg-black">
+                    <iframe
+                      className="w-full h-full"
+                      src="https://www.youtube.com/embed/tLPAJusgP20"
+                      title="CZ Satoru - Video Showcase"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      data-testid="featured-video-home"
+                    />
+                  </div>
+                </div>
+
+                {/* Editor Info */}
+                <div className="order-1 md:order-2">
+                  <div className="space-y-4">
+                    <div>
+                      <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+                        CZ Satoru
+                      </h3>
+                      <div className="inline-block px-4 py-1 border border-primary/30 bg-primary/5 relative">
+                        <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary/40" />
+                        <span className="text-xs font-medium text-primary uppercase tracking-wide ml-2">Curator</span>
+                      </div>
+                    </div>
+                    
+                    <blockquote 
+                      className="text-lg md:text-xl italic text-primary/90 border-l-2 border-primary/40 pl-4"
+                      style={{ fontFamily: 'Playfair Display, serif' }}
+                    >
+                      "Every frame tells a story — anime, vlogs, or cinema."
+                    </blockquote>
+                    
+                    <p className="text-base leading-normal text-foreground/85">
+                      CZ Satoru specializes in anime edits, vlogs, subtitles, and 3D motion. With nearly 2K YouTube subscribers, his dynamic style blends fast-paced cuts and immersive storytelling.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-center pt-4">
                 <Button asChild variant="outline" className="bg-background/20 backdrop-blur-sm border-primary/40">
                   <Link href="/editors">
                     Meet Our Editors
