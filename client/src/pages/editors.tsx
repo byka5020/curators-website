@@ -21,6 +21,18 @@ export default function Editors() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Load Instagram embed script
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = '//www.instagram.com/embed.js';
+    script.async = true;
+    document.body.appendChild(script);
+    
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen -mt-16">
       {/* Hero Section - Full Screen with Dramatic Statue Background */}
@@ -155,6 +167,26 @@ export default function Editors() {
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                           allowFullScreen
                           data-testid={`video-${editor.id}`}
+                        />
+                      </div>
+                    ) : editor.instagramLink ? (
+                      <div className="border border-primary/30 overflow-hidden bg-black flex items-center justify-center min-h-[400px]">
+                        <blockquote 
+                          className="instagram-media" 
+                          data-instgrm-permalink={editor.instagramLink}
+                          data-instgrm-version="14"
+                          style={{ 
+                            background: '#000',
+                            border: 0,
+                            borderRadius: 0,
+                            boxShadow: 'none',
+                            margin: '0 auto',
+                            maxWidth: '540px',
+                            minWidth: '326px',
+                            padding: 0,
+                            width: 'calc(100% - 2px)'
+                          }}
+                          data-testid={`instagram-${editor.id}`}
                         />
                       </div>
                     ) : (
